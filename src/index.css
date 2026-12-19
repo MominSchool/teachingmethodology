@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom subtle sky scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f9ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bae6fd;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7dd3fc;
+}
+
+/* Subtle decorative dot pattern for sky-blue hero surfaces */
+.sky-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(186, 230, 253, 0.48) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(224, 242, 254, 0.72) 0%, transparent 42%),
+    radial-gradient(circle at 75% 85%, rgba(209, 250, 229, 0.35) 0%, transparent 45%),
+    radial-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+}
+
+/* Soft glass card surface */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Smooth horizontal scroll without ugly bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print Styles for Lesson Plans & Resources */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f2942 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-area {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-break {
+    page-break-inside: avoid;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
