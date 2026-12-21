@@ -8,6 +8,7 @@ import { SMART_TECHNIQUES } from '../data/smartTechniques';
 import { PSYCHOLOGY_TOPICS } from '../data/studentPsychology';
 import { SIMULATION_EXERCISES } from '../data/practiceAndQuiz';
 import { TEACHER_RESOURCES } from '../data/resources';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SearchResult {
   id: string;
@@ -27,6 +28,7 @@ interface SearchModalProps {
 export function SearchModal({ open, onClose, onJump }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
+  const { t } = useLanguage();
 
   useEffect(() => {
     if (open) {
@@ -135,7 +137,7 @@ export function SearchModal({ open, onClose, onJump }: SearchModalProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search methods, skills, classroom fixes, techniques, psychology, resources…"
+            placeholder={t('searchPlaceholder')}
             className="w-full bg-transparent text-ink placeholder:text-slate-400 text-[15px] focus:outline-none"
           />
           <button

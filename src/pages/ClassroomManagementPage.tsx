@@ -12,6 +12,8 @@ import {
 import { CLASSROOM_MANAGEMENT_TOPICS } from '../data/classroomManagement';
 import { useProgress } from '../context/ProgressContext';
 import { DynamicIcon } from '../components/DynamicIcon';
+import { useLanguage } from '../context/LanguageContext';
+import { URDU_MANAGEMENT } from '../data/urduContent';
 
 const CATEGORIES = ['All', 'Discipline & Order', 'Positive Culture', 'Inclusion & Equity', 'Activity Flow'] as const;
 
@@ -24,6 +26,7 @@ const RESET_PRESETS = [
 
 export function ClassroomManagementPage({ initialSelectedId }: { initialSelectedId?: string }) {
   const { completedManagement, toggleManagementComplete } = useProgress();
+  const { isUrdu, t } = useLanguage();
   const [category, setCategory] = useState<string>('All');
   const [query, setQuery] = useState('');
   const [activeId, setActiveId] = useState<string>(initialSelectedId || CLASSROOM_MANAGEMENT_TOPICS[0].id);
@@ -63,11 +66,10 @@ export function ClassroomManagementPage({ initialSelectedId }: { initialSelected
             <Shield className="w-3.5 h-3.5" /> Calm Leadership · 8 Management Playbooks
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Classroom Management
+            {t('managementTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
-            Prevent friction, restore quiet without yelling, differentiate warmly, and practice real
-            classroom scenarios with instant recommended teacher scripts.
+            {t('managementDesc')}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 tabular-nums">
@@ -165,7 +167,9 @@ export function ClassroomManagementPage({ initialSelectedId }: { initialSelected
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="font-display font-bold text-sm truncate">{topic.title}</div>
+                    <div className="font-display font-bold text-sm truncate">
+                      {isUrdu && URDU_MANAGEMENT[topic.id] ? URDU_MANAGEMENT[topic.id].title : topic.title}
+                    </div>
                     {isDone && (
                       <CheckCircle2
                         className={`w-4 h-4 shrink-0 ${isActive ? 'text-emerald-200' : 'text-emerald-500'}`}
@@ -173,7 +177,7 @@ export function ClassroomManagementPage({ initialSelectedId }: { initialSelected
                     )}
                   </div>
                   <div className={`text-[11px] mt-0.5 ${isActive ? 'text-sky-100' : 'text-slate-500'}`}>
-                    {topic.category}
+                    {isUrdu && URDU_MANAGEMENT[topic.id] ? URDU_MANAGEMENT[topic.id].category : topic.category}
                   </div>
                 </div>
               </button>

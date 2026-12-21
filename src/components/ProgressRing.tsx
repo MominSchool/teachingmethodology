@@ -12,7 +12,7 @@ export function ProgressRing({
   value,
   size = 120,
   strokeWidth = 10,
-  colorClass = '#0ea5e9',
+  colorClass = '#0d7c66',
   label = 'Mastery',
 }: ProgressRingProps) {
   const radius = (size - strokeWidth) / 2;
@@ -28,7 +28,7 @@ export function ProgressRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#e0f2fe"
+          stroke="#daf3ec"
           strokeWidth={strokeWidth}
         />
         <circle
@@ -48,7 +48,7 @@ export function ProgressRing({
         <span className="font-display font-extrabold text-2xl text-ink tabular-nums leading-none">
           {clamped}%
         </span>
-        <span className="text-[11px] font-semibold text-sky-600 mt-1">{label}</span>
+        <span className="text-[11px] font-bold text-amber-700 mt-1">{label}</span>
       </div>
     </div>
   );

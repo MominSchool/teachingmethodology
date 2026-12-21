@@ -18,11 +18,14 @@ import { TEACHING_METHODS } from '../data/teachingMethods';
 import { TeachingMethod } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { DynamicIcon, ACCENT_STYLES } from '../components/DynamicIcon';
+import { useLanguage } from '../context/LanguageContext';
+import { URDU_METHODS } from '../data/urduContent';
 
 const CATEGORIES = ['All', 'Teacher-Centered', 'Student-Centered', 'Collaborative', 'Experiential', 'Creative'] as const;
 
 export function TeachingMethodsPage({ initialSelectedId }: { initialSelectedId?: string }) {
   const { completedMethods, toggleMethodComplete } = useProgress();
+  const { isUrdu, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('All');
   const [showCompletedOnly, setShowCompletedOnly] = useState(false);
@@ -62,31 +65,30 @@ export function TeachingMethodsPage({ initialSelectedId }: { initialSelectedId?:
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-br from-sky-50 via-white to-cyan-50 border border-sky-200/70 rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-100 px-3 py-1 rounded-full">
-            <BookOpen className="w-3.5 h-3.5" /> Core Pedagogy Library · 12 Methods
+      <div className="bg-gradient-to-br from-sky-50 via-white to-amber-50/70 border border-amber-200/70 rounded-3xl p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800 bg-sky-100 px-3 py-1 rounded-full">
+            <BookOpen className="w-3.5 h-3.5" /> {isUrdu ? 'بنیادی تدریسی لائبریری · 12 طریقے' : 'Core Pedagogy Library · 12 Methods'}
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Teaching Methods
+            {t('methodsTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Every method includes definition, objectives, application steps, real classroom examples,
-            pros & limitations, an interactive practical demonstration, and when to choose it.
+            {t('methodsDesc')}
           </p>
+          <div className="flex items-center gap-3 pt-1">
+            <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 tabular-nums">
+              {completedMethods.length}/12 {t('methodsCompleted')}
+            </span>
+          </div>
         </div>
 
-        <div className="bg-white border border-sky-100 rounded-2xl px-5 py-4 shrink-0 text-center shadow-sm">
-          <div className="font-display font-extrabold text-3xl text-sky-600 tabular-nums">
-            {completedMethods.length}/12
-          </div>
-          <div className="text-xs font-semibold text-slate-500 mt-0.5">Methods Completed</div>
-          <div className="w-32 h-2 bg-sky-50 rounded-full mt-2.5 overflow-hidden">
-            <div
-              className="h-full bg-sky-500 rounded-full transition-all duration-500"
-              style={{ width: `${(completedMethods.length / 12) * 100}%` }}
-            />
-          </div>
+        <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-amber-200/70 shadow-sm bg-white max-h-52">
+          <img
+            src="./images/methods-workshop.jpg"
+            alt="Educators collaborating around teaching methodology blueprints"
+            className="w-full h-52 object-cover"
+          />
         </div>
       </div>
 
@@ -141,6 +143,7 @@ export function TeachingMethodsPage({ initialSelectedId }: { initialSelectedId?:
           {filtered.map((method) => {
             const isDone = completedMethods.includes(method.id);
             const st = ACCENT_STYLES[method.accentColor];
+            const ur = isUrdu ? URDU_METHODS[method.id] : null;
             return (
               <div
                 key={method.id}
@@ -154,16 +157,16 @@ export function TeachingMethodsPage({ initialSelectedId }: { initialSelectedId?:
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${st.badge}`}>
-                        {method.category}
+                        {ur ? ur.category : method.category}
                       </span>
                       {isDone && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />}
                     </div>
                   </div>
                   <h2 className="font-display font-bold text-lg text-ink group-hover:text-sky-600 transition-colors mb-1.5">
-                    {method.title}
+                    {ur ? ur.title : method.title}
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                    {method.shortTagline}
+                    {ur ? ur.shortTagline : method.shortTagline}
                   </p>
                 </div>
 
@@ -172,7 +175,7 @@ export function TeachingMethodsPage({ initialSelectedId }: { initialSelectedId?:
                     <Clock className="w-3.5 h-3.5 text-sky-400" /> {method.durationHint}
                   </span>
                   <span className="font-bold text-sky-600 group-hover:translate-x-0.5 transition-transform">
-                    Open 8-Part Lesson →
+                    {isUrdu ? 'مکمل سبق کھولیں ←' : 'Open 8-Part Lesson →'}
                   </span>
                 </div>
               </div>
@@ -224,11 +227,16 @@ export function TeachingMethodsPage({ initialSelectedId }: { initialSelectedId?:
               {/* 1. Definition */}
               <section>
                 <h3 className="text-xs font-bold uppercase tracking-wider text-sky-600 mb-2">
-                  1. Definition
+                  {isUrdu ? '1. تعریف (Definition)' : '1. Definition'}
                 </h3>
                 <p className="text-[15px] text-slate-700 leading-relaxed bg-sky-50/60 border border-sky-100 rounded-2xl p-4">
-                  {selected.definition}
+                  {isUrdu && URDU_METHODS[selected.id] ? URDU_METHODS[selected.id].definition : selected.definition}
                 </p>
+                {isUrdu && (
+                  <p className="text-xs text-amber-800 bg-amber-50/70 border border-amber-200/70 rounded-xl px-3.5 py-2 mt-2">
+                    تفصیلی عملی نکات اور کلاس روم اسکرپٹس نیچے دو لسانی (انگریزی) حوالہ کے ساتھ دیے گئے ہیں۔
+                  </p>
+                )}
               </section>
 
               {/* 2. Main Objectives */}

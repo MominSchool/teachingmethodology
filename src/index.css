@@ -12,45 +12,63 @@
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
   }
+
+  /* Urdu Typography & Smooth Line Height in RTL Mode */
+  html[dir='rtl'] body {
+    font-family: 'Noto Sans Arabic', 'Inter', system-ui, sans-serif;
+    line-height: 1.75;
+  }
+
+  html[dir='rtl'] h1,
+  html[dir='rtl'] h2,
+  html[dir='rtl'] h3 {
+    font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  html[dir='rtl'] .font-display {
+    font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
 }
 
-/* Custom subtle sky scrollbar */
+/* Emerald & Gold Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f0f9ff;
+  background: #f5f2e8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #bae6fd;
+  background: #9dd8c8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7dd3fc;
+  background: #0d7c66;
 }
 
-/* Subtle decorative dot pattern for sky-blue hero surfaces */
+/* Subtle decorative emerald-gold hero pattern */
 .sky-grid-bg {
   background-image:
-    radial-gradient(circle at 20% 20%, rgba(186, 230, 253, 0.48) 0%, transparent 45%),
-    radial-gradient(circle at 85% 15%, rgba(224, 242, 254, 0.72) 0%, transparent 42%),
-    radial-gradient(circle at 75% 85%, rgba(209, 250, 229, 0.35) 0%, transparent 45%),
-    radial-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+    radial-gradient(circle at 18% 18%, rgba(218, 243, 236, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 86% 12%, rgba(253, 240, 207, 0.65) 0%, transparent 42%),
+    radial-gradient(circle at 75% 86%, rgba(179, 230, 216, 0.35) 0%, transparent 45%),
+    radial-gradient(rgba(13, 124, 102, 0.08) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
 }
 
-/* Soft glass card surface */
+/* Warm glass navigation */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 253, 249, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
-/* Smooth horizontal scroll without ugly bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -59,17 +77,14 @@
   scrollbar-width: none;
 }
 
-/* Print Styles for Lesson Plans & Resources */
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f2942 !important;
+    color: #0f2a2e !important;
   }
-
   .no-print {
     display: none !important;
   }
-
   .print-only-area {
     display: block !important;
     position: static !important;
@@ -79,7 +94,6 @@
     border: none !important;
     box-shadow: none !important;
   }
-
   .print-page-break {
     page-break-inside: avoid;
   }

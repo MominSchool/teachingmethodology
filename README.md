@@ -1,6 +1,6 @@
-# Momin School System – Art of Teaching
+# Momin School System "Teaching Methodology"
 
-A modern, interactive, sky-blue **teacher training & professional development website** built with React, TypeScript, Vite, and Tailwind CSS.
+A bilingual (**English & اردو RTL**) modern teacher-training and methodology platform styled in an **Emerald Teal, Warm Gold & Soft Ivory** theme with 7 custom editorial illustrations.
 
 ## What's Inside
 - **Home Dashboard** — Hero banner, Daily Teaching Tip (7 rotating tips), Teacher Development Progress ring, featured techniques, popular lessons, and educator testimonials.

@@ -14,6 +14,8 @@ import {
 import { SIMULATION_EXERCISES, QUIZ_QUESTIONS } from '../data/practiceAndQuiz';
 import { QuizCategory, QuizAttempt } from '../types';
 import { useProgress } from '../context/ProgressContext';
+import { useLanguage } from '../context/LanguageContext';
+import { URDU_SIMULATIONS } from '../data/urduContent';
 
 const QUIZ_FILTERS: ('All Tracks' | QuizCategory)[] = [
   'All Tracks',
@@ -31,6 +33,7 @@ export function PracticeQuizPage({ initialSelectedId }: { initialSelectedId?: st
     saveQuizAttempt,
     bestQuizPct,
   } = useProgress();
+  const { isUrdu, t } = useLanguage();
 
   const [tab, setTab] = useState<'simulations' | 'quiz'>('simulations');
 
@@ -124,11 +127,10 @@ export function PracticeQuizPage({ initialSelectedId }: { initialSelectedId?: st
             <Target className="w-3.5 h-3.5" /> Interactive Training Lab
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Practice &amp; Teacher Quiz
+            {t('practiceTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600">
-            Test your instincts inside realistic classroom simulations and benchmark mastery with
-            instant-feedback quizzes and full performance reports.
+            {t('practiceDesc')}
           </p>
         </div>
 
@@ -140,7 +142,7 @@ export function PracticeQuizPage({ initialSelectedId }: { initialSelectedId?: st
               tab === 'simulations' ? 'bg-sky-500 text-white shadow-sm' : 'text-slate-600 hover:bg-sky-50'
             }`}
           >
-            <PlayCircle className="w-4 h-4" /> Simulations ({completedSimulations.length}/6)
+            <PlayCircle className="w-4 h-4" /> {t('simulationsTab')} ({completedSimulations.length}/6)
           </button>
           <button
             onClick={() => setTab('quiz')}
@@ -148,7 +150,7 @@ export function PracticeQuizPage({ initialSelectedId }: { initialSelectedId?: st
               tab === 'quiz' ? 'bg-sky-500 text-white shadow-sm' : 'text-slate-600 hover:bg-sky-50'
             }`}
           >
-            <Award className="w-4 h-4" /> Quiz {bestQuizPct !== null ? `(Best ${bestQuizPct}%)` : '(20 Qs)'}
+            <Award className="w-4 h-4" /> {t('quizTab')} {bestQuizPct !== null ? `(${bestQuizPct}%)` : '(20 Qs)'}
           </button>
         </div>
       </div>
@@ -178,9 +180,11 @@ export function PracticeQuizPage({ initialSelectedId }: { initialSelectedId?: st
                     {idx + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="font-display font-bold text-sm leading-snug">{sim.title}</div>
+                    <div className="font-display font-bold text-sm leading-snug">
+                      {isUrdu && URDU_SIMULATIONS[sim.id] ? URDU_SIMULATIONS[sim.id].title : sim.title}
+                    </div>
                     <div className={`text-[11px] mt-0.5 ${isSelected ? 'text-sky-100' : 'text-slate-500'}`}>
-                      {sim.category}
+                      {isUrdu && URDU_SIMULATIONS[sim.id] ? URDU_SIMULATIONS[sim.id].category : sim.category}
                     </div>
                   </div>
                   {isDone && (

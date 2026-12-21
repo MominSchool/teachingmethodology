@@ -12,9 +12,12 @@ import {
 import { PSYCHOLOGY_TOPICS, BEHAVIOR_ICEBERG_ITEMS, MINDSET_FLIPS } from '../data/studentPsychology';
 import { useProgress } from '../context/ProgressContext';
 import { DynamicIcon, ACCENT_STYLES } from '../components/DynamicIcon';
+import { useLanguage } from '../context/LanguageContext';
+import { URDU_PSYCHOLOGY } from '../data/urduContent';
 
 export function StudentPsychologyPage({ initialSelectedId }: { initialSelectedId?: string }) {
   const { completedPsychology, togglePsychologyComplete } = useProgress();
+  const { isUrdu, t } = useLanguage();
   const [activeId, setActiveId] = useState(initialSelectedId || PSYCHOLOGY_TOPICS[0].id);
   const [iceIdx, setIceIdx] = useState(0);
   const [flippedRows, setFlippedRows] = useState<number[]>([0]);
@@ -35,32 +38,29 @@ export function StudentPsychologyPage({ initialSelectedId }: { initialSelectedId
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-br from-sky-50 via-white to-rose-50/40 border border-sky-200/70 rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 bg-rose-100/80 px-3 py-1 rounded-full">
-            <Heart className="w-3.5 h-3.5" /> Empathy & Learning Science · 7 Core Pillars
+      {/* Header Banner with New Student Mindset Illustration */}
+      <div className="bg-gradient-to-br from-sky-50 via-white to-amber-50/70 border border-amber-200/70 rounded-3xl p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <Heart className="w-3.5 h-3.5" /> {isUrdu ? 'ہمدردی اور تعلیمی نفسیات · 7 ستون' : 'Empathy & Learning Science · 7 Core Pillars'}
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Student Psychology
+            {t('psychologyTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Understand the human mind sitting inside every desk—decode behavior beneath the surface,
-            spot early hurdles gently, nurture quiet thinkers, and build fearless confidence.
+            {t('psychologyDesc')}
           </p>
+          <span className="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 tabular-nums">
+            {completedPsychology.length}/7 {isUrdu ? 'ستون مکمل' : 'Pillars Explored'}
+          </span>
         </div>
 
-        <div className="bg-white border border-sky-100 rounded-2xl px-5 py-4 shrink-0 text-center shadow-sm">
-          <div className="font-display font-extrabold text-3xl text-sky-600 tabular-nums">
-            {completedPsychology.length}/7
-          </div>
-          <div className="text-xs font-semibold text-slate-500 mt-0.5">Pillars Explored</div>
-          <div className="w-32 h-2 bg-sky-50 rounded-full mt-2.5 overflow-hidden">
-            <div
-              className="h-full bg-sky-500 rounded-full transition-all duration-500"
-              style={{ width: `${(completedPsychology.length / 7) * 100}%` }}
-            />
-          </div>
+        <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-amber-200/70 shadow-sm bg-white max-h-56">
+          <img
+            src="./images/student-mindset.jpg"
+            alt="Mentor teacher supporting joyful growth mindset among students"
+            className="w-full h-56 object-cover object-center"
+          />
         </div>
       </div>
 
@@ -88,7 +88,9 @@ export function StudentPsychologyPage({ initialSelectedId }: { initialSelectedId
                   <DynamicIcon name={topic.iconName} className="w-4 h-4" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="font-display font-bold text-sm leading-snug">{topic.title}</div>
+                  <div className="font-display font-bold text-sm leading-snug">
+                    {isUrdu && URDU_PSYCHOLOGY[topic.id] ? URDU_PSYCHOLOGY[topic.id].title : topic.title}
+                  </div>
                 </div>
                 {isDone && (
                   <CheckCircle2 className={`w-4 h-4 shrink-0 ${isSelected ? 'text-emerald-200' : 'text-emerald-500'}`} />
@@ -105,9 +107,11 @@ export function StudentPsychologyPage({ initialSelectedId }: { initialSelectedId
                 Pillar Insight
               </div>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-ink">
-                {active.title}
+                {isUrdu && URDU_PSYCHOLOGY[active.id] ? URDU_PSYCHOLOGY[active.id].title : active.title}
               </h2>
-              <p className="text-sm text-slate-600">{active.summary}</p>
+              <p className="text-sm text-slate-600">
+                {isUrdu && URDU_PSYCHOLOGY[active.id] ? URDU_PSYCHOLOGY[active.id].summary : active.summary}
+              </p>
             </div>
             <button
               onClick={() => togglePsychologyComplete(active.id)}
@@ -118,12 +122,12 @@ export function StudentPsychologyPage({ initialSelectedId }: { initialSelectedId
               }`}
             >
               <CheckCircle2 className="w-4 h-4" />
-              {completedPsychology.includes(active.id) ? 'Completed' : 'Mark Complete'}
+              {completedPsychology.includes(active.id) ? t('completedLabel') : t('markComplete')}
             </button>
           </div>
 
           <div className="rounded-2xl bg-sky-50/70 border border-sky-100 p-4 text-sm text-slate-700 leading-relaxed">
-            {active.coreInsight}
+            {isUrdu && URDU_PSYCHOLOGY[active.id] ? URDU_PSYCHOLOGY[active.id].coreInsight : active.coreInsight}
           </div>
 
           {/* Early Signs to Notice */}

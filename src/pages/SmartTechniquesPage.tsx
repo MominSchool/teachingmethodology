@@ -15,6 +15,7 @@ import {
 import { SMART_TECHNIQUES } from '../data/smartTechniques';
 import { SmartTechnique, TechniqueCategory } from '../types';
 import { useProgress } from '../context/ProgressContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const ALL_CATEGORIES: ('All' | TechniqueCategory)[] = [
   'All',
@@ -39,6 +40,7 @@ export function SmartTechniquesPage({ initialSelectedId }: { initialSelectedId?:
     showToast,
   } = useProgress();
 
+  const { isUrdu, t } = useLanguage();
   const [category, setCategory] = useState<'All' | TechniqueCategory>('All');
   const [query, setQuery] = useState('');
   const [onlyBookmarks, setOnlyBookmarks] = useState(false);
@@ -101,11 +103,10 @@ export function SmartTechniquesPage({ initialSelectedId }: { initialSelectedId?:
             <Lightbulb className="w-3.5 h-3.5" /> Interactive Classroom Playbook · 10 Categories
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Smart Teaching Techniques
+            {t('techniquesTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Zero-fluff strategies ready to drop into tomorrow morning’s lesson—every technique pairs
-            crisp steps with a real classroom example.
+            {t('techniquesDesc')}
           </p>
         </div>
 

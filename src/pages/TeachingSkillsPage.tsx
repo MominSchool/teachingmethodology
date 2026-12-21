@@ -18,6 +18,8 @@ import { TEACHING_SKILLS } from '../data/teachingSkills';
 import { TeachingSkill } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { DynamicIcon, ACCENT_STYLES } from '../components/DynamicIcon';
+import { useLanguage } from '../context/LanguageContext';
+import { URDU_SKILLS } from '../data/urduContent';
 
 const CATEGORIES = [
   'All',
@@ -64,6 +66,7 @@ const VOICE_MODES = [
 
 export function TeachingSkillsPage({ initialSelectedId }: { initialSelectedId?: string }) {
   const { completedSkills, toggleSkillComplete } = useProgress();
+  const { isUrdu, t } = useLanguage();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<string>('All');
   const [selected, setSelected] = useState<TeachingSkill | null>(null);
@@ -118,31 +121,30 @@ export function TeachingSkillsPage({ initialSelectedId }: { initialSelectedId?: 
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-br from-indigo-50/80 via-white to-sky-50 border border-sky-200/70 rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="max-w-2xl space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">
-            <Wrench className="w-3.5 h-3.5" /> Interactive Craft Studio · 12 Core Skills
+      {/* Header Banner with New Illustration */}
+      <div className="bg-gradient-to-br from-amber-50/70 via-white to-sky-50 border border-amber-200/70 rounded-3xl p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <Wrench className="w-3.5 h-3.5" /> {isUrdu ? 'عملی مہارت اسٹوڈیو · 12 مہارتیں' : 'Interactive Craft Studio · 12 Core Skills'}
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Teaching Skills
+            {t('skillsTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Sharpen the everyday educator crafts—explanation, questioning, voice control, board design,
-            pacing, feedback, and presence—with side-by-side scripts and live interactive sandboxes.
+            {t('skillsDesc')}
           </p>
+          <div className="pt-1">
+            <span className="text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 tabular-nums">
+              {completedSkills.length}/12 {t('skillsMastered')}
+            </span>
+          </div>
         </div>
-        <div className="bg-white border border-sky-100 rounded-2xl px-5 py-4 shrink-0 text-center shadow-sm">
-          <div className="font-display font-extrabold text-3xl text-indigo-600 tabular-nums">
-            {completedSkills.length}/12
-          </div>
-          <div className="text-xs font-semibold text-slate-500 mt-0.5">Skills Mastered</div>
-          <div className="w-32 h-2 bg-indigo-50 rounded-full mt-2.5 overflow-hidden">
-            <div
-              className="h-full bg-indigo-500 rounded-full transition-all duration-500"
-              style={{ width: `${(completedSkills.length / 12) * 100}%` }}
-            />
-          </div>
+        <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-amber-200/70 shadow-sm bg-white max-h-56">
+          <img
+            src="./images/skills-communication.jpg"
+            alt="Educator demonstrating clear communication beside a structured diagram"
+            className="w-full h-56 object-cover object-top"
+          />
         </div>
       </div>
 
@@ -180,6 +182,7 @@ export function TeachingSkillsPage({ initialSelectedId }: { initialSelectedId?: 
         {filtered.map((skill) => {
           const isDone = completedSkills.includes(skill.id);
           const st = ACCENT_STYLES[skill.accentColor];
+          const ur = isUrdu ? URDU_SKILLS[skill.id] : null;
           return (
             <button
               key={skill.id}
@@ -187,7 +190,7 @@ export function TeachingSkillsPage({ initialSelectedId }: { initialSelectedId?: 
                 setSelected(skill);
                 setViewMode('strong');
               }}
-              className="text-left bg-white border border-sky-100 hover:border-sky-300 rounded-3xl p-6 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all flex flex-col justify-between group"
+              className={`bg-white border border-sky-100 hover:border-sky-300 rounded-3xl p-6 shadow-soft hover:shadow-card hover:-translate-y-0.5 transition-all flex flex-col justify-between group ${isUrdu ? 'text-right' : 'text-left'}`}
             >
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
@@ -196,22 +199,22 @@ export function TeachingSkillsPage({ initialSelectedId }: { initialSelectedId?: 
                   </div>
                   <div className="flex items-center gap-1.5">
                     <span className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${st.badge}`}>
-                      {skill.category}
+                      {ur ? ur.category : skill.category}
                     </span>
                     {isDone && <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />}
                   </div>
                 </div>
                 <h2 className="font-display font-bold text-lg text-ink group-hover:text-sky-600 transition-colors mb-1.5">
-                  {skill.title}
+                  {ur ? ur.title : skill.title}
                 </h2>
-                <p className="text-sm text-slate-600 leading-relaxed mb-4">{skill.summary}</p>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">{ur ? ur.summary : skill.summary}</p>
               </div>
 
               <div className="pt-4 border-t border-sky-50 flex items-center justify-between text-xs text-slate-500">
                 <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-sky-400" /> {skill.estimatedMinutes} min lab
+                  <Clock className="w-3.5 h-3.5 text-sky-400" /> {skill.estimatedMinutes} {isUrdu ? 'منٹ' : 'min lab'}
                 </span>
-                <span className="font-bold text-sky-600">Practice Module →</span>
+                <span className="font-bold text-sky-600">{isUrdu ? 'مشق کھولیں ←' : 'Practice Module →'}</span>
               </div>
             </button>
           );

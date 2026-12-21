@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { LessonPlan } from '../types';
 import { useProgress } from '../context/ProgressContext';
+import { useLanguage } from '../context/LanguageContext';
+import { URDU_PLANNER_LABELS } from '../data/urduContent';
 
 const BLOOM_CHIPS = ['Identify', 'Explain', 'Compare', 'Demonstrate', 'Design', 'Evaluate', 'Apply', 'Analyze'];
 
@@ -47,6 +49,7 @@ interface LessonPlannerPageProps {
 
 export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonPlannerPageProps) {
   const { lessonPlans, addOrUpdatePlan, deletePlan, showToast } = useProgress();
+  const { isUrdu, t } = useLanguage();
   const [draft, setDraft] = useState<LessonPlan>(() => lessonPlans[0] || makeEmptyPlan());
   const [mode, setMode] = useState<'edit' | 'preview'>('edit');
   const [searchPlans, setSearchPlans] = useState('');
@@ -110,7 +113,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
 
   const handleDownload = () => {
     const text = [
-      `MOMIN SCHOOL SYSTEM – ART OF TEACHING | LESSON PLAN`,
+      `MOMIN SCHOOL SYSTEM "TEACHING METHODOLOGY" | LESSON PLAN`,
       `====================================`,
       `Title: ${draft.title || draft.topic || 'Untitled'}`,
       `Subject: ${draft.subject}   |   Class/Grade: ${draft.gradeLevel}   |   Duration: ${draft.durationMinutes} min`,
@@ -151,42 +154,46 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      {/* Header (Hidden on Print) */}
-      <div className="no-print bg-gradient-to-br from-sky-50 via-white to-indigo-50/70 border border-sky-200/70 rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-700 bg-sky-100 px-3 py-1 rounded-full">
-            <FileText className="w-3.5 h-3.5" /> Saved Locally in Your Browser
+      {/* Header with New Lesson Planning Illustration (Hidden on Print) */}
+      <div className="no-print bg-gradient-to-br from-sky-50 via-white to-amber-50/70 border border-amber-200/70 rounded-3xl p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <FileText className="w-3.5 h-3.5" /> {isUrdu ? 'آپ کے براؤزر میں محفوظ' : 'Saved Locally in Your Browser'}
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Lesson Planning Studio
+            {t('plannerTitle')}
           </h1>
-          <p className="text-sm text-slate-600">
-            Create, edit, duplicate, preview, download, and print crisp professional lesson plans.
-          </p>
+          <p className="text-sm text-slate-600">{t('plannerDesc')}</p>
+          <div className="flex flex-wrap items-center gap-2 pt-1">
+            <button
+              onClick={handleNew}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-sky-50 text-sky-700 text-xs font-bold transition-colors"
+            >
+              <Plus className="w-4 h-4" /> {t('newPlan')}
+            </button>
+            <button
+              onClick={handleSave}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-sm transition-colors"
+            >
+              <Save className="w-4 h-4" /> {t('savePlan')}
+            </button>
+            <button
+              onClick={() => {
+                setMode('preview');
+                setTimeout(() => window.print(), 120);
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-ink hover:bg-sky-800 text-white text-xs font-bold transition-colors"
+            >
+              <Printer className="w-4 h-4" /> {t('print')}
+            </button>
+          </div>
         </div>
-
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            onClick={handleNew}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white border border-sky-200 hover:bg-sky-50 text-sky-700 text-xs font-bold transition-colors"
-          >
-            <Plus className="w-4 h-4" /> New Plan
-          </button>
-          <button
-            onClick={handleSave}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow-sm transition-colors"
-          >
-            <Save className="w-4 h-4" /> Save Plan
-          </button>
-          <button
-            onClick={() => {
-              setMode('preview');
-              setTimeout(() => window.print(), 120);
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-ink hover:bg-sky-900 text-white text-xs font-bold transition-colors"
-          >
-            <Printer className="w-4 h-4" /> Print
-          </button>
+        <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-amber-200/70 shadow-sm bg-white max-h-52">
+          <img
+            src="./images/lesson-planning.jpg"
+            alt="Organized educator lesson planner desk with hourglass and notes"
+            className="w-full h-52 object-cover"
+          />
         </div>
       </div>
 
@@ -194,15 +201,15 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
         {/* Saved Plans Sidebar */}
         <aside className="no-print lg:col-span-3 bg-white border border-sky-100 rounded-3xl p-4 shadow-soft space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-display font-bold text-sm text-ink">Saved Plans ({lessonPlans.length})</h2>
+            <h2 className="font-display font-bold text-sm text-ink">{isUrdu ? URDU_PLANNER_LABELS.savedPlans : 'Saved Plans'} ({lessonPlans.length})</h2>
           </div>
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-sky-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className={`w-3.5 h-3.5 text-sky-400 absolute top-1/2 -translate-y-1/2 ${isUrdu ? 'right-3' : 'left-3'}`} />
             <input
               value={searchPlans}
               onChange={(e) => setSearchPlans(e.target.value)}
-              placeholder="Search saved…"
-              className="w-full pl-8 pr-2.5 py-1.5 rounded-xl bg-sky-50/60 border border-sky-100 text-xs focus:outline-none focus:ring-2 focus:ring-sky-300"
+              placeholder={isUrdu ? URDU_PLANNER_LABELS.searchSaved : 'Search saved…'}
+              className={`w-full py-1.5 rounded-xl bg-sky-50/60 border border-sky-100 text-xs focus:outline-none focus:ring-2 focus:ring-sky-300 ${isUrdu ? 'pr-8 pl-2.5' : 'pl-8 pr-2.5'}`}
             />
           </div>
           <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
@@ -273,7 +280,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                   mode === 'edit' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
                 }`}
               >
-                <Edit3 className="w-3.5 h-3.5" /> Edit Blueprint
+                <Edit3 className="w-3.5 h-3.5" /> {isUrdu ? URDU_PLANNER_LABELS.editBlueprint : 'Edit Blueprint'}
               </button>
               <button
                 onClick={() => setMode('preview')}
@@ -281,7 +288,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                   mode === 'preview' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600'
                 }`}
               >
-                <Eye className="w-3.5 h-3.5" /> Live Preview Sheet
+                <Eye className="w-3.5 h-3.5" /> {isUrdu ? URDU_PLANNER_LABELS.livePreview : 'Live Preview Sheet'}
               </button>
             </div>
 
@@ -289,7 +296,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
               onClick={handleDownload}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition-colors"
             >
-              <Download className="w-3.5 h-3.5" /> Export .txt
+              <Download className="w-3.5 h-3.5" /> {isUrdu ? URDU_PLANNER_LABELS.exportTxt : 'Export .txt'}
             </button>
           </div>
 
@@ -314,11 +321,11 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
 
               {/* Plan Title */}
               <div>
-                <label className="block text-xs font-bold text-ink mb-1.5">Lesson Plan Title</label>
+                <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.title : 'Lesson Plan Title'}</label>
                 <input
                   value={draft.title}
                   onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                  placeholder="e.g., Fractions Through Pizza & Real-Life Sharing"
+                  placeholder={isUrdu ? 'مثال: کسرِ عام کی دلچسپ تفہیم' : 'e.g., Fractions Through Pizza & Real-Life Sharing'}
                   className="w-full px-4 py-2.5 rounded-xl bg-slate-50/60 border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300"
                 />
               </div>
@@ -326,7 +333,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
               {/* Subject, Grade, Topic, Duration */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-ink mb-1.5">Subject *</label>
+                  <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.subject : 'Subject *'}</label>
                   <input
                     value={draft.subject}
                     onChange={(e) => setDraft({ ...draft, subject: e.target.value })}
@@ -335,7 +342,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-ink mb-1.5">Class / Grade *</label>
+                  <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.grade : 'Class / Grade *'}</label>
                   <input
                     value={draft.gradeLevel}
                     onChange={(e) => setDraft({ ...draft, gradeLevel: e.target.value })}
@@ -344,7 +351,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-ink mb-1.5">Topic *</label>
+                  <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.topic : 'Topic *'}</label>
                   <input
                     value={draft.topic}
                     onChange={(e) => setDraft({ ...draft, topic: e.target.value })}
@@ -353,7 +360,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-ink mb-1.5">Lesson Duration (min)</label>
+                  <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.duration : 'Lesson Duration (min)'}</label>
                   <input
                     type="number"
                     min={15}
@@ -368,10 +375,10 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
               {/* Learning Objectives + Bloom Verb Chips */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                  <label className="text-xs font-bold text-ink">Learning Objectives</label>
+                  <label className="text-xs font-bold text-ink">{isUrdu ? URDU_PLANNER_LABELS.objectives : 'Learning Objectives'}</label>
                   <div className="flex flex-wrap items-center gap-1">
                     <span className="text-[10px] font-semibold text-slate-400 mr-1 flex items-center gap-0.5">
-                      <Sparkles className="w-3 h-3 text-amber-500" /> Quick Verbs:
+                      <Sparkles className="w-3 h-3 text-amber-500" /> {isUrdu ? URDU_PLANNER_LABELS.quickVerbs : 'Quick Verbs:'}
                     </span>
                     {BLOOM_CHIPS.map((verb) => (
                       <button
@@ -396,7 +403,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
 
               {/* Teaching Materials */}
               <div>
-                <label className="block text-xs font-bold text-ink mb-1.5">Teaching Materials</label>
+                <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.materials : 'Teaching Materials'}</label>
                 <textarea
                   rows={2}
                   value={draft.materials}
@@ -410,7 +417,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-ink mb-1.5">
-                    Introduction / Hook <span className="font-normal text-amber-600">(~{introMin} min)</span>
+                    {isUrdu ? URDU_PLANNER_LABELS.introduction : 'Introduction / Hook'} <span className="font-normal text-amber-600">(~{introMin} min)</span>
                   </label>
                   <textarea
                     rows={4}
@@ -422,7 +429,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-ink mb-1.5">
-                    Teaching Activities <span className="font-normal text-sky-600">(~{actMin} min)</span>
+                    {isUrdu ? URDU_PLANNER_LABELS.activities : 'Teaching Activities'} <span className="font-normal text-sky-600">(~{actMin} min)</span>
                   </label>
                   <textarea
                     rows={4}
@@ -438,7 +445,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-ink mb-1.5">
-                    Assessment & Closure <span className="font-normal text-emerald-600">(~{assessMin} min)</span>
+                    {isUrdu ? URDU_PLANNER_LABELS.assessment : 'Assessment & Closure'} <span className="font-normal text-emerald-600">(~{assessMin} min)</span>
                   </label>
                   <textarea
                     rows={3}
@@ -449,7 +456,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-ink mb-1.5">Homework / Extension</label>
+                  <label className="block text-xs font-bold text-ink mb-1.5">{isUrdu ? URDU_PLANNER_LABELS.homework : 'Homework / Extension'}</label>
                   <textarea
                     rows={3}
                     value={draft.homework}
@@ -477,8 +484,8 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
             <div className="print-only-area bg-white border border-sky-200 rounded-3xl p-8 sm:p-10 shadow-card space-y-6">
               <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-sky-500 pb-5">
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-[0.15em] text-sky-600 mb-1">
-                    Momin School System · Lesson Blueprint
+                  <div className="text-xs font-bold uppercase tracking-[0.12em] text-sky-600 mb-1">
+                    {isUrdu ? 'مومن اسکول سسٹم «طریقۂ تدریس»' : 'Momin School System "Teaching Methodology"'}
                   </div>
                   <h2 className="font-display font-extrabold text-2xl sm:text-3xl text-ink">
                     {draft.title || draft.topic || 'Untitled Lesson Plan'}
@@ -518,7 +525,7 @@ export function LessonPlannerPage({ incomingTemplate, onClearIncoming }: LessonP
               </div>
 
               <div className="pt-5 border-t border-sky-100 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Generated with Momin School System – Art of Teaching</span>
+                <span>{isUrdu ? 'مومن اسکول سسٹم «طریقۂ تدریس» سے تیار کردہ' : 'Generated with Momin School System "Teaching Methodology"'}</span>
                 <span>Last updated: {new Date(draft.updatedAt).toLocaleDateString()}</span>
               </div>
             </div>

@@ -13,6 +13,7 @@ import {
 import { TEACHER_RESOURCES } from '../data/resources';
 import { ResourceCategory, TeacherResource, LessonPlan } from '../types';
 import { useProgress } from '../context/ProgressContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const CATEGORIES: ('All' | ResourceCategory)[] = [
   'All',
@@ -32,6 +33,7 @@ interface ResourcesPageProps {
 
 export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPageProps) {
   const { bookmarkedResources, toggleResourceBookmark } = useProgress();
+  const { isUrdu, t } = useLanguage();
   const [category, setCategory] = useState<'All' | ResourceCategory>('All');
   const [query, setQuery] = useState('');
   const [onlySaved, setOnlySaved] = useState(false);
@@ -65,25 +67,28 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header Banner */}
-      <div className="no-print bg-gradient-to-br from-sky-50 via-white to-emerald-50/50 border border-sky-200/70 rounded-3xl p-6 sm:p-8 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 bg-teal-100/80 px-3 py-1 rounded-full">
-            <FolderOpen className="w-3.5 h-3.5" /> Ready-to-Use Toolkit · 7 Resource Categories
+      {/* Header Banner with New Library & Achievement Illustration */}
+      <div className="no-print bg-gradient-to-br from-sky-50 via-white to-amber-50/70 border border-amber-200/70 rounded-3xl p-6 sm:p-8 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-2.5">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">
+            <FolderOpen className="w-3.5 h-3.5" /> {isUrdu ? 'تیار شدہ وسائل · 7 زمرے' : 'Ready-to-Use Toolkit · 7 Resource Categories'}
           </div>
           <h1 className="font-display font-extrabold text-3xl sm:text-4xl text-ink">
-            Teacher Resource Library
+            {t('resourcesTitle')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600">
-            Browse sample lesson plans (editable in Studio), printable worksheets, interactive
-            checklists, observation rubrics, emergency phrase cards, and PD guides.
+            {t('resourcesDesc')}
           </p>
+          <span className="inline-block text-xs font-bold px-3.5 py-1.5 rounded-full bg-white border border-sky-200 text-sky-700 tabular-nums">
+            {TEACHER_RESOURCES.length} {isUrdu ? 'مکمل کٹس' : 'Curated Kits'}
+          </span>
         </div>
-        <div className="bg-white border border-sky-100 rounded-2xl px-5 py-3 text-center shrink-0 shadow-sm">
-          <div className="font-display font-extrabold text-2xl text-sky-600 tabular-nums">
-            {TEACHER_RESOURCES.length}
-          </div>
-          <div className="text-xs font-semibold text-slate-500">Curated Kits</div>
+        <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-amber-200/70 shadow-sm bg-white max-h-52">
+          <img
+            src="./images/quiz-library.jpg"
+            alt="Sunlit library shelf with golden award badge and teacher checklist"
+            className="w-full h-52 object-cover"
+          />
         </div>
       </div>
 

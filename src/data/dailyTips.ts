@@ -95,7 +95,7 @@ export const TESTIMONIALS = [
     role: 'Primary Coordinator · Singapore',
     initials: 'PS',
     quote:
-      'Our whole department runs one Smart Technique from Momin School System – Art of Teaching every Tuesday morning. The Daily Tips and Behavior Iceberg helped even our quietest second-graders raise their hands with pride.',
+      'Our whole department runs one Smart Technique from Momin School System "Teaching Methodology" every Tuesday morning. The Daily Tips and Behavior Iceberg helped even our quietest second-graders raise their hands with pride.',
     accent: 'from-emerald-500 to-teal-400',
   },
 ];
