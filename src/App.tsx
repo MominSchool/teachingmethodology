@@ -43,7 +43,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-canvas text-ink">
+    <div className="min-h-screen flex flex-col bg-canvas text-ink overflow-x-clip">
       <Header active={section} onNavigate={(s) => navigate(s)} onOpenSearch={() => setSearchOpen(true)} />
 
       <main className="flex-1">

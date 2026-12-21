@@ -14,6 +14,7 @@ import { TEACHER_RESOURCES } from '../data/resources';
 import { ResourceCategory, TeacherResource, LessonPlan } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { useLanguage } from '../context/LanguageContext';
+import { URDU_RESOURCES, URDU_RESOURCE_CATEGORIES } from '../data/urduContent';
 
 const CATEGORIES: ('All' | ResourceCategory)[] = [
   'All',
@@ -105,19 +106,19 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
                   : 'bg-white text-slate-600 border border-sky-100 hover:border-sky-300'
               }`}
             >
-              {cat}
+              {isUrdu ? URDU_RESOURCE_CATEGORIES[cat] || cat : cat}
             </button>
           ))}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative flex-1 max-w-sm">
-            <Search className="w-4 h-4 text-sky-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className={`w-4 h-4 text-sky-400 absolute top-1/2 -translate-y-1/2 ${isUrdu ? 'right-3.5' : 'left-3.5'}`} />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search worksheets, checklists, plans…"
-              className="w-full pl-9 pr-3 py-2 rounded-full bg-white border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300"
+              placeholder={isUrdu ? 'ورک شیٹس، چیک لسٹیں، منصوبے تلاش کریں…' : 'Search worksheets, checklists, plans…'}
+              className={`w-full py-2 rounded-full bg-white border border-sky-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-300 ${isUrdu ? 'pr-9 pl-3' : 'pl-9 pr-3'}`}
             />
           </div>
           <button
@@ -129,7 +130,7 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
             }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${onlySaved ? 'fill-amber-400 text-amber-500' : ''}`} />
-            Bookmarked ({bookmarkedResources.length})
+            {isUrdu ? 'محفوظ شدہ' : 'Bookmarked'} ({bookmarkedResources.length})
           </button>
         </div>
       </div>
@@ -138,6 +139,7 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
       <div className="no-print grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((res) => {
           const isSaved = bookmarkedResources.includes(res.id);
+          const urRes = isUrdu ? URDU_RESOURCES[res.id] : null;
           return (
             <div
               key={res.id}
@@ -146,7 +148,7 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
               <div>
                 <div className="flex items-start justify-between gap-2 mb-3">
                   <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-700">
-                    {res.category}
+                    {urRes ? urRes.category : res.category}
                   </span>
                   <button
                     onClick={() => toggleResourceBookmark(res.id)}
@@ -157,9 +159,9 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
                   </button>
                 </div>
                 <h2 className="font-display font-bold text-lg text-ink leading-snug mb-1.5">
-                  {res.title}
+                  {urRes ? urRes.title : res.title}
                 </h2>
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">{res.summary}</p>
+                <p className="text-xs text-slate-600 leading-relaxed mb-3">{urRes ? urRes.summary : res.summary}</p>
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {res.highlights.map((h) => (
                     <span key={h} className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-100">
@@ -170,21 +172,21 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
               </div>
 
               <div className="pt-3 border-t border-sky-50 flex items-center justify-between gap-2">
-                <span className="text-[11px] text-slate-500 font-medium">{res.gradeBand}</span>
+                <span className="text-[11px] text-slate-500 font-medium">{urRes ? urRes.gradeBand : res.gradeBand}</span>
                 <div className="flex items-center gap-1.5">
                   {res.linkedTemplate && (
                     <button
                       onClick={() => onOpenTemplate(res.linkedTemplate!)}
                       className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition-colors"
                     >
-                      Edit <ArrowUpRight className="w-3 h-3" />
+                      {isUrdu ? 'ترمیم' : 'Edit'} <ArrowUpRight className="w-3 h-3" />
                     </button>
                   )}
                   <button
                     onClick={() => setSelected(res)}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-[11px] font-bold transition-colors"
                   >
-                    <FileText className="w-3 h-3" /> Open
+                    <FileText className="w-3 h-3" /> {isUrdu ? 'کھولیں' : 'Open'}
                   </button>
                 </div>
               </div>
@@ -194,107 +196,112 @@ export function ResourcesPage({ initialSelectedId, onOpenTemplate }: ResourcesPa
       </div>
 
       {/* Resource Viewer / Printable Modal */}
-      {selected && (
-        <div
-          className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setSelected(null)}
-        >
+      {selected && (() => {
+        const urSel = isUrdu ? URDU_RESOURCES[selected.id] : null;
+        return (
           <div
-            className="print-only-area w-full max-w-2xl max-h-[90vh] bg-white rounded-[2rem] shadow-2xl border border-sky-100 overflow-hidden flex flex-col animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setSelected(null)}
           >
-            <div className="px-6 py-5 bg-sky-50 border-b border-sky-100 flex items-start justify-between gap-4 shrink-0">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-sky-700 border border-sky-200">
-                    {selected.category}
-                  </span>
-                  <span className="text-xs text-slate-500">{selected.format} · {selected.gradeBand}</span>
+            <div
+              className="print-only-area w-full max-w-2xl max-h-[90vh] bg-white rounded-[2rem] shadow-2xl border border-sky-100 overflow-hidden flex flex-col animate-scale-in"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="px-6 py-5 bg-sky-50 border-b border-sky-100 flex items-start justify-between gap-4 shrink-0">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-sky-700 border border-sky-200">
+                      {urSel ? urSel.category : selected.category}
+                    </span>
+                    <span className="text-xs text-slate-500">
+                      {urSel ? `${urSel.format} · ${urSel.gradeBand}` : `${selected.format} · ${selected.gradeBand}`}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-extrabold text-xl text-ink">{urSel ? urSel.title : selected.title}</h3>
                 </div>
-                <h3 className="font-display font-extrabold text-xl text-ink">{selected.title}</h3>
-              </div>
-              <button
-                onClick={() => setSelected(null)}
-                className="no-print p-2 rounded-full bg-white border border-sky-100 text-slate-500"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-7 overflow-y-auto space-y-6">
-              <p className="text-sm text-slate-600 leading-relaxed">{selected.summary}</p>
-              {selected.contentSections.map((sec, sIdx) => (
-                <div key={sIdx} className="space-y-2.5">
-                  <h4 className="font-display font-bold text-sm text-ink border-b border-sky-100 pb-1">
-                    {sec.heading}
-                  </h4>
-                  {sec.checklist ? (
-                    <div className="space-y-2">
-                      {sec.body.map((item, iIdx) => {
-                        const key = `${selected.id}-${sIdx}-${iIdx}`;
-                        const done = !!checkedItems[key];
-                        return (
-                          <button
-                            key={key}
-                            onClick={() => toggleCheck(key)}
-                            className={`w-full text-left flex items-start gap-2.5 p-3 rounded-xl border text-sm transition-all ${
-                              done ? 'bg-emerald-50 border-emerald-200 text-emerald-900 line-through opacity-85' : 'bg-slate-50 border-slate-100 text-slate-700 hover:border-sky-200'
-                            }`}
-                          >
-                            {done ? (
-                              <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                            ) : (
-                              <Square className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
-                            )}
-                            <span>{item}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
-                      {sec.body.map((line, iIdx) => (
-                        <p key={iIdx} className="bg-sky-50/40 rounded-xl px-4 py-2.5 border border-sky-100/70">
-                          {line}
-                        </p>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="no-print px-6 py-4 bg-slate-50 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
-              <button
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink hover:bg-sky-900 text-white text-xs font-bold"
-              >
-                <Printer className="w-3.5 h-3.5" /> Print Resource
-              </button>
-              <div className="flex items-center gap-2">
-                {selected.linkedTemplate && (
-                  <button
-                    onClick={() => {
-                      const tpl = selected.linkedTemplate!;
-                      setSelected(null);
-                      onOpenTemplate(tpl);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold"
-                  >
-                    Open in Lesson Studio <ArrowUpRight className="w-3.5 h-3.5" />
-                  </button>
-                )}
                 <button
                   onClick={() => setSelected(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white border border-sky-200"
+                  className="no-print p-2 rounded-full bg-white border border-sky-100 text-slate-500"
                 >
-                  Close
+                  <X className="w-4 h-4" />
                 </button>
+              </div>
+
+              <div className="p-6 sm:p-7 overflow-y-auto space-y-6">
+                <p className="text-sm text-slate-600 leading-relaxed">{urSel ? urSel.summary : selected.summary}</p>
+                {selected.contentSections.map((sec, sIdx) => (
+                  <div key={sIdx} className="space-y-2.5">
+                    <h4 className="font-display font-bold text-sm text-ink border-b border-sky-100 pb-1">
+                      {sec.heading}
+                    </h4>
+                    {sec.checklist ? (
+                      <div className="space-y-2">
+                        {sec.body.map((item, iIdx) => {
+                          const key = `${selected.id}-${sIdx}-${iIdx}`;
+                          const done = !!checkedItems[key];
+                          return (
+                            <button
+                              key={key}
+                              onClick={() => toggleCheck(key)}
+                              className={`w-full text-left flex items-start gap-2.5 p-3 rounded-xl border text-sm transition-all ${
+                                done ? 'bg-emerald-50 border-emerald-200 text-emerald-900 line-through opacity-85' : 'bg-slate-50 border-slate-100 text-slate-700 hover:border-sky-200'
+                              }`}
+                            >
+                              {done ? (
+                                <CheckSquare className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                              ) : (
+                                <Square className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                              )}
+                              <span>{item}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="space-y-2 text-sm text-slate-700 leading-relaxed">
+                        {sec.body.map((line, iIdx) => (
+                          <p key={iIdx} className="bg-sky-50/40 rounded-xl px-4 py-2.5 border border-sky-100/70">
+                            {line}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="no-print px-6 py-4 bg-slate-50 border-t border-sky-100 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button
+                  onClick={() => window.print()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-ink hover:bg-sky-900 text-white text-xs font-bold"
+                >
+                  <Printer className="w-3.5 h-3.5" /> {isUrdu ? 'وسائل پرنٹ کریں' : 'Print Resource'}
+                </button>
+                <div className="flex items-center gap-2">
+                  {selected.linkedTemplate && (
+                    <button
+                      onClick={() => {
+                        const tpl = selected.linkedTemplate!;
+                        setSelected(null);
+                        onOpenTemplate(tpl);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold"
+                    >
+                      {isUrdu ? 'لیسن اسٹوڈیو میں کھولیں' : 'Open in Lesson Studio'} <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setSelected(null)}
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-white border border-sky-200"
+                  >
+                    {t('close')}
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

@@ -26,7 +26,14 @@ import { SMART_TECHNIQUES } from '../data/smartTechniques';
 import { ProgressRing } from '../components/ProgressRing';
 import { DynamicIcon, ACCENT_STYLES } from '../components/DynamicIcon';
 import { useLanguage } from '../context/LanguageContext';
-import { URDU_DAILY_TIPS, URDU_METHODS, URDU_SKILLS, URDU_MANAGEMENT, URDU_TESTIMONIALS } from '../data/urduContent';
+import {
+  URDU_DAILY_TIPS,
+  URDU_METHODS,
+  URDU_SKILLS,
+  URDU_MANAGEMENT,
+  URDU_TECHNIQUES,
+  URDU_TESTIMONIALS,
+} from '../data/urduContent';
 
 interface HomePageProps {
   onNavigate: (section: NavSection, itemId?: string) => void;
@@ -50,7 +57,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
     resetProgress,
   } = useProgress();
 
-  const { t, isUrdu } = useLanguage();
+  const { t, isUrdu, lang, setLang } = useLanguage();
   const [tipIndex, setTipIndex] = useState(0);
   const [expandedTech, setExpandedTech] = useState<string | null>('think-pair-share');
   const activeTip = DAILY_TIPS[tipIndex];
@@ -91,13 +98,37 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* HERO SECTION */}
       <section className="sky-grid-bg border-b border-sky-100/80 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-16">
+          {/* Unmissable Bilingual Banner Switcher */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 bg-white/90 border border-amber-300/80 rounded-2xl px-4 py-2.5 shadow-sm">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-sky-800">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>{t('heroBadge')}</span>
+            </div>
+            <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-300 rounded-full p-0.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                  lang === 'en' ? 'bg-sky-600 text-white shadow-sm' : 'text-amber-900 hover:bg-amber-100'
+                }`}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('ur')}
+                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
+                  lang === 'ur' ? 'bg-sky-600 text-white shadow-sm' : 'text-amber-900 hover:bg-amber-100'
+                }`}
+              >
+                اردو (Urdu)
+              </button>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Hero Copy */}
             <div className="lg:col-span-6 space-y-6 animate-fade-up">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-amber-300/80 shadow-sm text-xs font-bold text-sky-800">
-                <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                {t('heroBadge')}
-              </div>
 
               <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-[52px] leading-[1.12] tracking-tight text-ink">
                 {t('heroTitleStart')}{' '}
@@ -370,6 +401,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {featuredTechs.map((tech) => {
             const isOpen = expandedTech === tech.id;
+            const urTech = isUrdu ? URDU_TECHNIQUES[tech.id] : null;
             return (
               <div
                 key={tech.id}
@@ -387,28 +419,40 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         isOpen ? 'bg-white/20 text-white' : 'bg-sky-50 text-sky-700'
                       }`}
                     >
-                      {tech.duration}
+                      {urTech ? urTech.duration : tech.duration}
                     </span>
                     <span
                       className={`text-[11px] font-semibold ${
                         isOpen ? 'text-sky-100' : 'text-slate-400'
                       }`}
                     >
-                      {isOpen ? 'Tap to fold' : 'Preview'}
+                      {isOpen
+                        ? isUrdu
+                          ? 'بند کرنے کے لیے کلک کریں'
+                          : 'Tap to fold'
+                        : isUrdu
+                        ? 'جھلک دیکھیں'
+                        : 'Preview'}
                     </span>
                   </div>
                   <h3 className="font-display font-bold text-base leading-snug mb-2">
-                    {tech.title}
+                    {urTech ? urTech.title : tech.title}
                   </h3>
                   <p className={`text-xs leading-relaxed ${isOpen ? 'text-sky-50' : 'text-slate-600'}`}>
-                    {isOpen ? tech.classroomExample : tech.summary}
+                    {isOpen
+                      ? urTech
+                        ? urTech.classroomExample
+                        : tech.classroomExample
+                      : urTech
+                      ? urTech.summary
+                      : tech.summary}
                   </p>
                 </div>
                 <div className={`mt-4 pt-3 border-t text-[11px] font-semibold flex items-center justify-between ${
                   isOpen ? 'border-white/20 text-white' : 'border-sky-50 text-sky-600'
                 }`}>
-                  <span>{tech.category}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{urTech ? urTech.category : tech.category}</span>
+                  <ArrowRight className={`w-3.5 h-3.5 ${isUrdu ? 'rotate-180' : ''}`} />
                 </div>
               </div>
             );

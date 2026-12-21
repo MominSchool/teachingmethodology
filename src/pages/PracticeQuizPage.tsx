@@ -15,7 +15,7 @@ import { SIMULATION_EXERCISES, QUIZ_QUESTIONS } from '../data/practiceAndQuiz';
 import { QuizCategory, QuizAttempt } from '../types';
 import { useProgress } from '../context/ProgressContext';
 import { useLanguage } from '../context/LanguageContext';
-import { URDU_SIMULATIONS } from '../data/urduContent';
+import { URDU_SIMULATIONS, URDU_QUIZ, URDU_QUIZ_CATEGORIES } from '../data/urduContent';
 
 const QUIZ_FILTERS: ('All Tracks' | QuizCategory)[] = [
   'All Tracks',
@@ -312,115 +312,126 @@ export function PracticeQuizPage({ initialSelectedId }: { initialSelectedId?: st
                     : 'bg-white text-slate-600 border border-sky-100 hover:border-sky-300'
                 }`}
               >
-                {tr}
+                {isUrdu ? URDU_QUIZ_CATEGORIES[tr] || tr : tr}
               </button>
             ))}
           </div>
 
-          {!quizFinished && currentQ ? (
-            <div className="bg-white border border-sky-100 rounded-3xl p-6 sm:p-8 shadow-soft max-w-3xl mx-auto space-y-6">
-              {/* Progress Bar */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs font-semibold">
-                  <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">
-                    {currentQ.category}
-                  </span>
-                  <span className="text-slate-500 tabular-nums">
-                    Question {qIdx + 1} of {quizDeck.length}
-                  </span>
+          {!quizFinished && currentQ ? (() => {
+            const urQ = isUrdu ? URDU_QUIZ[currentQ.id] : null;
+            return (
+              <div className="bg-white border border-sky-100 rounded-3xl p-6 sm:p-8 shadow-soft max-w-3xl mx-auto space-y-6">
+                {/* Progress Bar */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700">
+                      {isUrdu ? URDU_QUIZ_CATEGORIES[currentQ.category] || currentQ.category : currentQ.category}
+                    </span>
+                    <span className="text-slate-500 tabular-nums">
+                      {isUrdu ? `سوال ${qIdx + 1} از ${quizDeck.length}` : `Question ${qIdx + 1} of ${quizDeck.length}`}
+                    </span>
+                  </div>
+                  <div className="h-2 w-full bg-sky-50 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-sky-500 rounded-full transition-all duration-300"
+                      style={{ width: `${((qIdx + 1) / quizDeck.length) * 100}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="h-2 w-full bg-sky-50 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-sky-500 rounded-full transition-all duration-300"
-                    style={{ width: `${((qIdx + 1) / quizDeck.length) * 100}%` }}
-                  />
+
+                {(urQ?.context || currentQ.context) && (
+                  <div className="rounded-2xl bg-amber-50/80 border border-amber-200 px-4 py-3 text-xs text-amber-900">
+                    <strong>{isUrdu ? 'کلاس روم صورتحال:' : 'Classroom Context:'}</strong> {urQ?.context || currentQ.context}
+                  </div>
+                )}
+
+                <h2 className="font-display font-bold text-xl sm:text-2xl text-ink leading-snug">
+                  {urQ ? urQ.question : currentQ.question}
+                </h2>
+
+                <div className="space-y-2.5">
+                  {(urQ ? urQ.options : currentQ.options).map((opt, idx) => {
+                    const answered = currentAnswer !== undefined;
+                    const isCorrect = idx === currentQ.correctIndex;
+                    const isPicked = idx === currentAnswer;
+                    return (
+                      <button
+                        key={idx}
+                        disabled={answered}
+                        onClick={() => setAnswers((prev) => ({ ...prev, [currentQ.id]: idx }))}
+                        className={`w-full p-4 rounded-2xl border text-sm font-medium transition-all flex items-start gap-3 ${
+                          isUrdu ? 'text-right' : 'text-left'
+                        } ${
+                          answered
+                            ? isCorrect
+                              ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
+                              : isPicked
+                              ? 'bg-orange-50 border-orange-400 text-orange-950'
+                              : 'bg-slate-50 border-slate-100 text-slate-400'
+                            : 'bg-white border-sky-200 hover:border-sky-400 hover:bg-sky-50/40 text-ink'
+                        }`}
+                      >
+                        {answered ? (
+                          isCorrect ? (
+                            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                          ) : isPicked ? (
+                            <XCircle className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
+                          ) : (
+                            <span className="w-5 h-5 rounded-full border border-slate-300 shrink-0 mt-0.5" />
+                          )
+                        ) : (
+                          <span className="w-5 h-5 rounded-full border-2 border-sky-300 text-sky-600 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                            {String.fromCharCode(65 + idx)}
+                          </span>
+                        )}
+                        <span>{opt}</span>
+                      </button>
+                    );
+                  })}
                 </div>
-              </div>
 
-              {currentQ.context && (
-                <div className="rounded-2xl bg-amber-50/80 border border-amber-200 px-4 py-3 text-xs text-amber-900">
-                  <strong>Classroom Context:</strong> {currentQ.context}
-                </div>
-              )}
-
-              <h2 className="font-display font-bold text-xl sm:text-2xl text-ink leading-snug">
-                {currentQ.question}
-              </h2>
-
-              <div className="space-y-2.5">
-                {currentQ.options.map((opt, idx) => {
-                  const answered = currentAnswer !== undefined;
-                  const isCorrect = idx === currentQ.correctIndex;
-                  const isPicked = idx === currentAnswer;
-                  return (
-                    <button
-                      key={idx}
-                      disabled={answered}
-                      onClick={() => setAnswers((prev) => ({ ...prev, [currentQ.id]: idx }))}
-                      className={`w-full text-left p-4 rounded-2xl border text-sm font-medium transition-all flex items-start gap-3 ${
-                        answered
-                          ? isCorrect
-                            ? 'bg-emerald-50 border-emerald-400 text-emerald-950'
-                            : isPicked
-                            ? 'bg-orange-50 border-orange-400 text-orange-950'
-                            : 'bg-slate-50 border-slate-100 text-slate-400'
-                          : 'bg-white border-sky-200 hover:border-sky-400 hover:bg-sky-50/40 text-ink'
+                {currentAnswer !== undefined && (
+                  <div className="space-y-4">
+                    <div
+                      className={`rounded-2xl p-4 text-sm leading-relaxed border ${
+                        currentAnswer === currentQ.correctIndex
+                          ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                          : 'bg-sky-50 border-sky-200 text-ink'
                       }`}
                     >
-                      {answered ? (
-                        isCorrect ? (
-                          <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-                        ) : isPicked ? (
-                          <XCircle className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" />
-                        ) : (
-                          <span className="w-5 h-5 rounded-full border border-slate-300 shrink-0 mt-0.5" />
-                        )
+                      <strong className="block mb-0.5">
+                        {currentAnswer === currentQ.correctIndex
+                          ? isUrdu
+                            ? 'بالکل درست!'
+                            : 'Spot on!'
+                          : isUrdu
+                          ? 'بہترین جواب مختلف کیوں ہے:'
+                          : 'Why the best answer differs:'}
+                      </strong>
+                      {urQ ? urQ.explanation : currentQ.explanation}
+                    </div>
+                    <div className="flex justify-end">
+                      {qIdx < quizDeck.length - 1 ? (
+                        <button
+                          onClick={() => setQIdx((i) => i + 1)}
+                          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-sm"
+                        >
+                          {isUrdu ? 'اگلا سوال' : 'Next Question'} <ChevronRight className={`w-4 h-4 ${isUrdu ? 'rotate-180' : ''}`} />
+                        </button>
                       ) : (
-                        <span className="w-5 h-5 rounded-full border-2 border-sky-300 text-sky-600 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
-                          {String.fromCharCode(65 + idx)}
-                        </span>
+                        <button
+                          onClick={finishQuiz}
+                          className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm"
+                        >
+                          <Award className="w-4 h-4" /> {isUrdu ? 'نتائج اور رپورٹ دیکھیں' : 'View Performance Report'}
+                        </button>
                       )}
-                      <span>{opt}</span>
-                    </button>
-                  );
-                })}
+                    </div>
+                  </div>
+                )}
               </div>
-
-              {currentAnswer !== undefined && (
-                <div className="space-y-4">
-                  <div
-                    className={`rounded-2xl p-4 text-sm leading-relaxed border ${
-                      currentAnswer === currentQ.correctIndex
-                        ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                        : 'bg-sky-50 border-sky-200 text-ink'
-                    }`}
-                  >
-                    <strong className="block mb-0.5">
-                      {currentAnswer === currentQ.correctIndex ? 'Spot on!' : 'Why the best answer differs:'}
-                    </strong>
-                    {currentQ.explanation}
-                  </div>
-                  <div className="flex justify-end">
-                    {qIdx < quizDeck.length - 1 ? (
-                      <button
-                        onClick={() => setQIdx((i) => i + 1)}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold shadow-sm"
-                      >
-                        Next Question <ChevronRight className="w-4 h-4" />
-                      </button>
-                    ) : (
-                      <button
-                        onClick={finishQuiz}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm"
-                      >
-                        <Award className="w-4 h-4" /> View Performance Report
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          ) : (
+            );
+          })() : (
             /* SCORE & PERFORMANCE REPORT */
             <div className="max-w-3xl mx-auto space-y-6">
               <div className="bg-white border border-sky-200 rounded-3xl p-8 shadow-card text-center space-y-5">
