@@ -1,27 +1,439 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Momin School System "Teaching Methodology"</title>
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d7c66'/%3E%3Cpath d='M32 16 10 26l22 10 18-8.2V42h4V26L32 16zm-14 17.5V42c0 3.9 6.3 7 14 7s14-3.1 14-7v-8.5l-14 6.4-14-6.4z' fill='%23fde68a'/%3E%3C/svg%3E"
-    />
-    <meta
-      name="description"
-      content='Momin School System "Teaching Methodology" — bilingual English & Urdu teacher training platform covering modern teaching methods, classroom management, skills, lesson planning, student psychology, and interactive quizzes.'
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body class="bg-canvas text-ink antialiased selection:bg-amber-200 selection:text-ink">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momin School &amp; Academy — Playgroup to Class 10, Rana Town Sheikhupura</title>
+<meta name="description" content="Momin School &amp; Academy teaches Playgroup to Class 10 in Rana Town, Sheikhupura. Low monthly fee, no hidden charges, English and Urdu medium, admissions open with no admission fee at present.">
+<meta name="title-en" content="Momin School &amp; Academy — Playgroup to Class 10, Rana Town Sheikhupura">
+<meta name="title-ur" content="مومن سکول اینڈ اکیڈمی — پلے گروپ تا جماعت دہم، رانہ ٹاؤن شیخوپورہ">
+<meta name="theme-color" content="#1a3e8a">
+<link rel="canonical" href="https://momin-school-system.github.io/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Momin School &amp; Academy">
+<meta property="og:locale" content="en_PK">
+<meta property="og:locale:alternate" content="ur_PK">
+<meta property="og:title" content="Momin School &amp; Academy — Playgroup to Class 10, Rana Town Sheikhupura">
+<meta property="og:description" content="Momin School &amp; Academy teaches Playgroup to Class 10 in Rana Town, Sheikhupura. Low monthly fee, no hidden charges, English and Urdu medium, admissions open with no admission fee at present.">
+<meta property="og:url" content="https://momin-school-system.github.io/">
+<meta property="og:image" content="https://momin-school-system.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Momin School &amp; Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://momin-school-system.github.io/assets/img/og-image.png">
+<link rel="icon" href="assets/img/logo-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/logo-180.png">
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/app.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "School",
+  "name": "Momin School & Academy",
+  "alternateName": "مومن سکول اینڈ اکیڈمی",
+  "description": "Momin School & Academy teaches Playgroup to Class 10 in Rana Town, Sheikhupura. Low monthly fee, no hidden charges, English and Urdu medium, admissions open with no admission fee at present.",
+  "url": "https://momin-school-system.github.io",
+  "slogan": "Develop the Best Personality",
+  "telephone": "+923124430969",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "F-76, I-92 & I-94, Sher-e-Bangal Colony, Rana Town, District Sheikhupura, Punjab",
+    "addressLocality": "Rana Town, Sheikhupura",
+    "addressRegion": "Punjab",
+    "addressCountry": "PK"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 31.6912787,
+    "longitude": 74.2773087
+  },
+  "hasMap": "https://maps.app.goo.gl/B4RyyBMRusznj6Fv7",
+  "employee": [
+    {
+      "@type": "Person",
+      "name": "Mohammad Ahmed",
+      "jobTitle": "Director"
+    },
+    {
+      "@type": "Person",
+      "name": "Yasir Mahmood",
+      "jobTitle": "Principal"
+    }
+  ],
+  "openingHours": "Mo-Sa 08:00-14:00",
+  "logo": "https://momin-school-system.github.io/assets/img/logo-512.png",
+  "image": "https://momin-school-system.github.io/assets/img/event-award-group.jpg"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span class="l-en">Skip to main content</span><span class="l-ur" dir="rtl" lang="ur">مرکزی مواد پر جائیں</span></a>
+<div class="topbar">
+  <div class="wrap">
+    <ul class="topbar__list">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg><span>
+          <a href="tel:+923055169432">+92 305 5169432</a>
+          <span class="topbar__who">(<span class="l-en">Principal</span><span class="l-ur" dir="rtl" lang="ur">پرنسپل</span>)</span></span></li><li class="topbar__hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg><span>
+          <a href="tel:+923124430969">+92 312 4430969</a>
+          <span class="topbar__who">(<span class="l-en">Director</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر</span>)</span></span></li>
+      <li class="topbar__hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><span class="l-en">Rana Town, Sheikhupura</span><span class="l-ur" dir="rtl" lang="ur">رانہ ٹاؤن، شیخوپورہ</span></span></li>
+    </ul>
+    <div class="topbar__list">
+      
+      <button class="langbtn" type="button" data-lang-toggle data-lang-label
+              data-lang-aria aria-label="اردو میں دیکھیں"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.2 9.5h17.6M3.2 14.5h17.6M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg><span>اردو</span></button>
+    </div>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="brand__mark" src="assets/img/logo.png" width="46" height="46" alt="Momin School &amp; Academy logo">
+      <span class="brand__text">
+        <span class="brand__name"><span class="l-en">Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی</span></span>
+        <span class="brand__tag"><span class="l-en">Develop the Best Personality</span><span class="l-ur" dir="rtl" lang="ur">بہترین شخصیت کی تعمیر</span></span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page"><span class="l-en">Home</span><span class="l-ur" dir="rtl" lang="ur">ہوم</span></a></li><li><a href="about.html"><span class="l-en">About Us</span><span class="l-ur" dir="rtl" lang="ur">ہمارے بارے میں</span></a></li><li><a href="academics.html"><span class="l-en">Academics</span><span class="l-ur" dir="rtl" lang="ur">تعلیم و نصاب</span></a></li><li><a href="admissions.html"><span class="l-en">Admissions</span><span class="l-ur" dir="rtl" lang="ur">داخلے</span></a></li><li><a href="faculty.html"><span class="l-en">Our Staff</span><span class="l-ur" dir="rtl" lang="ur">ہمارا عملہ</span></a></li><li><a href="news.html"><span class="l-en">News &amp; Events</span><span class="l-ur" dir="rtl" lang="ur">خبریں و تقریبات</span></a></li><li><a href="results.html"><span class="l-en">Results</span><span class="l-ur" dir="rtl" lang="ur">نتائج</span></a></li><li><a href="gallery.html"><span class="l-en">Gallery</span><span class="l-ur" dir="rtl" lang="ur">تصویری جھلکیاں</span></a></li><li><a href="downloads.html"><span class="l-en">Downloads</span><span class="l-ur" dir="rtl" lang="ur">ڈاؤن لوڈز</span></a></li><li><a href="faq.html"><span class="l-en">FAQ</span><span class="l-ur" dir="rtl" lang="ur">عام سوالات</span></a></li><li><a href="contact.html"><span class="l-en">Contact</span><span class="l-ur" dir="rtl" lang="ur">رابطہ</span></a></li></ul></nav>
+    <a class="btn btn-primary btn-sm header__cta" href="admissions.html"><span class="l-en">Apply Now</span><span class="l-ur" dir="rtl" lang="ur">ابھی داخلہ لیں</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mobilemenu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobilemenu" id="mobilemenu" aria-label="Mobile">
+    <ul><li><a href="index.html" aria-current="page"><span class="l-en">Home</span><span class="l-ur" dir="rtl" lang="ur">ہوم</span></a></li><li><a href="about.html"><span class="l-en">About Us</span><span class="l-ur" dir="rtl" lang="ur">ہمارے بارے میں</span></a></li><li><a href="academics.html"><span class="l-en">Academics</span><span class="l-ur" dir="rtl" lang="ur">تعلیم و نصاب</span></a></li><li><a href="admissions.html"><span class="l-en">Admissions</span><span class="l-ur" dir="rtl" lang="ur">داخلے</span></a></li><li><a href="faculty.html"><span class="l-en">Our Staff</span><span class="l-ur" dir="rtl" lang="ur">ہمارا عملہ</span></a></li><li><a href="news.html"><span class="l-en">News &amp; Events</span><span class="l-ur" dir="rtl" lang="ur">خبریں و تقریبات</span></a></li><li><a href="results.html"><span class="l-en">Results</span><span class="l-ur" dir="rtl" lang="ur">نتائج</span></a></li><li><a href="gallery.html"><span class="l-en">Gallery</span><span class="l-ur" dir="rtl" lang="ur">تصویری جھلکیاں</span></a></li><li><a href="downloads.html"><span class="l-en">Downloads</span><span class="l-ur" dir="rtl" lang="ur">ڈاؤن لوڈز</span></a></li><li><a href="faq.html"><span class="l-en">FAQ</span><span class="l-ur" dir="rtl" lang="ur">عام سوالات</span></a></li><li><a href="contact.html"><span class="l-en">Contact</span><span class="l-ur" dir="rtl" lang="ur">رابطہ</span></a></li></ul>
+  </nav>
+</header>
+<div class="ticker" role="region" aria-label="Announcements">
+  <div class="ticker__label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5v3a1.5 1.5 0 0 0 1.5 1.5H8l7 4V5l-7 4H5.5A1.5 1.5 0 0 0 4 10.5z"/><path d="M18 9.5a4 4 0 0 1 0 5"/></svg><span><span class="l-en">Notices</span><span class="l-ur" dir="rtl" lang="ur">اطلاعات</span></span></div>
+  <div class="ticker__track"><div class="ticker__inner"><span><span class="l-en">Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی</span> — <span class="l-en">Develop the Best Personality</span><span class="l-ur" dir="rtl" lang="ur">بہترین شخصیت کی تعمیر</span></span><span><strong><span class="l-en">September 2026</span><span class="l-ur" dir="rtl" lang="ur">ستمبر ۲۰۲۶</span></strong> · <span class="l-en">Admissions open — no admission fee at present</span><span class="l-ur" dir="rtl" lang="ur">داخلے جاری ہیں — فی الحال داخلہ فیس معاف</span></span><span><strong><span class="l-en">September 2026</span><span class="l-ur" dir="rtl" lang="ur">ستمبر ۲۰۲۶</span></strong> · <span class="l-en">Teachers required for the new session</span><span class="l-ur" dir="rtl" lang="ur">نئے سیشن کے لیے اساتذہ درکار</span></span><span><strong><span class="l-en">October 2024</span><span class="l-ur" dir="rtl" lang="ur">اکتوبر ۲۰۲۴</span></strong> · <span class="l-en">Annual Prize Distribution Ceremony</span><span class="l-ur" dir="rtl" lang="ur">سالانہ انعامی تقریب</span></span><span><strong><span class="l-en">August 2026</span><span class="l-ur" dir="rtl" lang="ur">اگست ۲۰۲۶</span></strong> · <span class="l-en">Independence Day marked with speeches</span><span class="l-ur" dir="rtl" lang="ur">یومِ آزادی تقاریر کے ساتھ منایا گیا</span></span><span><a href="admissions.html"><span class="l-en">Admissions are open — come and meet us</span><span class="l-ur" dir="rtl" lang="ur">داخلے جاری ہیں — تشریف لائیں</span></a></span></div></div>
+</div><main id="main">
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <span class="hero__badge reveal"><span class="dot"></span><span class="l-en">Admissions open · No admission fee at present</span><span class="l-ur" dir="rtl" lang="ur">داخلے جاری ہیں · فی الحال داخلہ فیس معاف</span></span>
+      <h1 class="reveal"><span class="l-en">A strong start and a confident finish</span><span class="l-ur" dir="rtl" lang="ur">مضبوط آغاز اور پراعتماد انجام</span></h1>
+      <p class="reveal"><span class="l-en">Momin School &amp; Academy teaches Playgroup to Class 10 in Rana Town, Sheikhupura. Small classes, dedicated teachers, English and Urdu medium, fortnightly tests and one low fee with no hidden charges.</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی رانہ ٹاؤن، شیخوپورہ میں پلے گروپ سے جماعت دہم تک تعلیم دیتی ہے۔ کم طلبہ والی کلاسیں، محنتی اساتذہ، انگریزی اور اردو میڈیم، پندرہ روزہ ٹیسٹ اور ایک کم فیس — بغیر کسی چھپے ہوئے خرچ کے۔</span></p>
+      <div class="btn-row reveal" style="margin-top:1.4rem">
+        <a class="btn btn-accent" href="admissions.html"><span class="l-en">Apply for Admission</span><span class="l-ur" dir="rtl" lang="ur">داخلے کے لیے درخواست دیں</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-ghost" href="https://wa.me/923124430969?text=Assalam-o-Alaikum. I would like some information about Momin School &amp; Academy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a14 14 0 0 1-4-2.3 12 12 0 0 1-2.4-3.4c-.3-.7-.4-1.4-.2-1.9.2-.5.9-1.3 1.2-1.4.3-.1.7-.1.9.1l.9 1.5c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.6 2.1 2.6 2.6.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.8c.3.2.3.5.2.9z"/></svg> <span class="l-en">WhatsApp us</span><span class="l-ur" dir="rtl" lang="ur">واٹس ایپ کریں</span></a>
+      </div>
+    </div>
+    <div class="hero__panel reveal">
+      <div class="hero__logo">
+        <img class="hero__mark" src="assets/img/logo.png" width="88" height="88"
+             alt="Momin School &amp; Academy logo">
+      </div>
+      <h3><span class="l-en">Welcome to Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی میں خوش آمدید</span></h3>
+      <ul class="hero__list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Playgroup to Class 10 — one school, one continuous plan</span><span class="l-ur" dir="rtl" lang="ur">پلے گروپ تا جماعت دہم — ایک سکول، ایک مسلسل منصوبہ</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">English and Urdu medium, with spoken English practice</span><span class="l-ur" dir="rtl" lang="ur">انگریزی اور اردو میڈیم، بول چال کی مشق کے ساتھ</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Low monthly fee and no hidden charges</span><span class="l-ur" dir="rtl" lang="ur">کم ماہانہ فیس اور کوئی چھپا خرچ نہیں</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Fortnightly tests and regular parent updates on WhatsApp</span><span class="l-ur" dir="rtl" lang="ur">پندرہ روزہ ٹیسٹ اور والدین کو واٹس ایپ پر باقاعدہ اطلاع</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Annual prize distribution, speech contests and sports</span><span class="l-ur" dir="rtl" lang="ur">سالانہ انعامی تقریب، تقریری مقابلے اور کھیل</span></span></li></ul>
+    </div>
+  </div>
+</section><section class="factbar"><div class="wrap"><div class="grid g-4"><div class="stat reveal">
+          <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.2 12 5l9.5 4.2L12 13.5z"/><path d="M6.5 11v4.7c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6V11"/></svg></div>
+          <b><span class="l-en">Playgroup – Class 10</span><span class="l-ur" dir="rtl" lang="ur">پلے گروپ – جماعت دہم</span></b><span><span class="l-en">Classes taught, all under one roof</span><span class="l-ur" dir="rtl" lang="ur">تمام جماعتیں ایک ہی ادارے میں</span></span>
+        </div><div class="stat reveal">
+          <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12.5h6"/></svg></div>
+          <b><span class="l-en">Rs. 1,800 – 3,500</span><span class="l-ur" dir="rtl" lang="ur">۱۸۰۰ – ۳۵۰۰ روپے</span></b><span><span class="l-en">Monthly fee, no hidden charges</span><span class="l-ur" dir="rtl" lang="ur">ماہانہ فیس، کوئی چھپا خرچ نہیں</span></span>
+        </div><div class="stat reveal">
+          <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.8 2.6 5.5 5.9.8-4.3 4.2 1 6-5.2-2.9-5.2 2.9 1-6L3.5 10l5.9-.8z"/></svg></div>
+          <b><span class="l-en">Free Admission</span><span class="l-ur" dir="rtl" lang="ur">داخلہ فیس معاف</span></b><span><span class="l-en">Admission fee waived for a limited time</span><span class="l-ur" dir="rtl" lang="ur">محدود وقت کے لیے داخلہ فیس معاف</span></span>
+        </div><div class="stat reveal">
+          <div class="stat__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4S15 16.7 15 20"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17.5 19.8c0-2.5-.8-4.2-2-5.3"/></svg></div>
+          <b><span class="l-en">3 Buildings</span><span class="l-ur" dir="rtl" lang="ur">۳ عمارتیں</span></b><span><span class="l-en">F-76, I-92 and I-94, Rana Town</span><span class="l-ur" dir="rtl" lang="ur">ایف-۷۶، آی-۹۲ اور آی-۹۴، رانہ ٹاؤن</span></span>
+        </div></div></div></section><div class="wrap quickstrip"><div class="grid g-4 reveal"><div class="quickcard">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+          <div><b><span class="l-en">School Hours</span><span class="l-ur" dir="rtl" lang="ur">اوقاتِ تعلیم</span></b><p class="mb-0" style="font-size:.9rem"><span class="l-en">Monday to Saturday, 8:00 AM – 1:30 PM. Friday break at 12:00 PM.</span><span class="l-ur" dir="rtl" lang="ur">پیر تا ہفتہ، صبح ۸:۰۰ تا دوپہر ۱:۳۰۔ جمعہ کا وقفہ ۱۲:۰۰ بجے۔</span></p></div>
+        </div><div class="quickcard">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <div><b><span class="l-en">Visit Us</span><span class="l-ur" dir="rtl" lang="ur">ہمارا پتہ</span></b><p class="mb-0" style="font-size:.9rem"><span class="l-en">F-76, I-92 &amp; I-94, Sher-e-Bangal Colony, Rana Town, Sheikhupura.</span><span class="l-ur" dir="rtl" lang="ur">ایف-۷۶، آی-۹۲ اور آی-۹۴، شیرِ بنگال کالونی، رانہ ٹاؤن، شیخوپورہ۔</span></p></div>
+        </div><div class="quickcard">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></div>
+          <div><b><span class="l-en">Talk to Us</span><span class="l-ur" dir="rtl" lang="ur">رابطہ نمبر</span></b><p class="mb-0" style="font-size:.9rem"><span class="l-en">Principal: +92 305 5169432  ·  Director: +92 312 4430969</span><span class="l-ur" dir="rtl" lang="ur">پرنسپل: ۹۲ ۳۰۵ ۵۱۶۹۴۳۲+  ·  ڈائریکٹر: ۹۲ ۳۱۲ ۴۴۳۰۹۶۹+</span></p></div>
+        </div><div class="quickcard">
+          <div><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a14 14 0 0 1-4-2.3 12 12 0 0 1-2.4-3.4c-.3-.7-.4-1.4-.2-1.9.2-.5.9-1.3 1.2-1.4.3-.1.7-.1.9.1l.9 1.5c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.6 2.1 2.6 2.6.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.8c.3.2.3.5.2.9z"/></svg></div>
+          <div><b><span class="l-en">WhatsApp</span><span class="l-ur" dir="rtl" lang="ur">واٹس ایپ</span></b><p class="mb-0" style="font-size:.9rem"><span class="l-en">Send a message any time — we reply the same day.</span><span class="l-ur" dir="rtl" lang="ur">کسی بھی وقت پیغام بھیجیں — ہم اُسی دن جواب دیتے ہیں۔</span></p></div>
+        </div></div></div><section class="section">
+  <div class="wrap">
+    <div class="split split--2" style="align-items:center">
+      <div class="imgframe reveal">
+        <img src="assets/img/event-award-group.jpg" alt="Prize distribution ceremony at Momin School &amp; Academy" loading="lazy" width="1600" height="1067">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow"><span class="l-en">Welcome</span><span class="l-ur" dir="rtl" lang="ur">خوش آمدید</span></span>
+        <h2><span class="l-en">Welcome to Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی میں خوش آمدید</span></h2>
+        <p><span class="l-en">We are a family-run school in Rana Town, Sheikhupura, and our motto is simple: develop the best personality. That means marks matter — but so do manners, confidence and the courage to speak up. Our students learn in English and Urdu, sit a test every fortnight and stand on stage every year to receive their prizes in front of their parents. With classes from Playgroup to Class 10, a child can join us at three and stay until the board examination.</span><span class="l-ur" dir="rtl" lang="ur">ہم رانہ ٹاؤن، شیخوپورہ کا ایک خاندانی سکول ہیں اور ہمارا مقصد سادہ ہے: بہترین شخصیت کی تعمیر۔ یعنی نمبر اہم ہیں — لیکن اخلاق، اعتماد اور کھل کر بولنے کی ہمت بھی۔ ہمارے طلبہ انگریزی اور اردو میں پڑھتے ہیں، ہر پندرہ دن ٹیسٹ دیتے ہیں اور ہر سال والدین کے سامنے اسٹیج پر انعام وصول کرتے ہیں۔ پلے گروپ سے جماعت دہم تک کلاسوں کے ساتھ، بچہ تین سال کی عمر میں ہمارے ساتھ آ کر بورڈ امتحان تک رہ سکتا ہے۔</span></p>
+        <ul class="listcheck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Playgroup to Class 10 — one school, one continuous plan</span><span class="l-ur" dir="rtl" lang="ur">پلے گروپ تا جماعت دہم — ایک سکول، ایک مسلسل منصوبہ</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">English and Urdu medium, with spoken English practice</span><span class="l-ur" dir="rtl" lang="ur">انگریزی اور اردو میڈیم، بول چال کی مشق کے ساتھ</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Low monthly fee and no hidden charges</span><span class="l-ur" dir="rtl" lang="ur">کم ماہانہ فیس اور کوئی چھپا خرچ نہیں</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Fortnightly tests and regular parent updates on WhatsApp</span><span class="l-ur" dir="rtl" lang="ur">پندرہ روزہ ٹیسٹ اور والدین کو واٹس ایپ پر باقاعدہ اطلاع</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Annual prize distribution, speech contests and sports</span><span class="l-ur" dir="rtl" lang="ur">سالانہ انعامی تقریب، تقریری مقابلے اور کھیل</span></span></li></ul>
+        <div class="btn-row" style="margin-top:1.2rem">
+          <a class="btn btn-outline" href="about.html"><span class="l-en">Learn more</span><span class="l-ur" dir="rtl" lang="ur">مزید جانیں</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><section class="section section--alt">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <span class="eyebrow"><span class="l-en">Leadership</span><span class="l-ur" dir="rtl" lang="ur">قیادت</span></span>
+      <h2><span class="l-en">Guided by the Director and the Principal</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر اور پرنسپل کی رہنمائی میں</span></h2>
+      <p><span class="l-en">Both are on campus every working day, and both are happy to meet parents without an appointment.</span><span class="l-ur" dir="rtl" lang="ur">دونوں ہر کاروباری دن سکول میں موجود ہوتے ہیں، اور دونوں بغیر وقت لیے والدین سے ملنے کو تیار رہتے ہیں۔</span></p>
+    </div>
+    <div class="grid g-2"><article class="leaderquote reveal">
+          <img src="assets/img/director.jpg" alt="Mohammad Ahmed — Director"
+               loading="lazy" width="380" height="380">
+          <div>
+            <blockquote><span class="l-en">We opened this school so that children of this area would not have to travel to the city for a good education. Come and see a class for yourself.</span><span class="l-ur" dir="rtl" lang="ur">ہم نے یہ سکول اس لیے کھولا کہ اس علاقے کے بچوں کو اچھی تعلیم کے لیے شہر نہ جانا پڑے۔ تشریف لائیں اور کلاس خود دیکھیں۔</span></blockquote>
+            <div class="leaderquote__who">
+              <b><span class="l-en">Mohammad Ahmed</span><span class="l-ur" dir="rtl" lang="ur">محمد احمد</span></b>
+              <span><span class="l-en">Director</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر</span> · +92 312 4430969</span>
+            </div>
+            <div class="btn-row" style="margin-top:.8rem">
+              <a class="btn btn-outline btn-sm" href="about.html"><span class="l-en">Read full message</span><span class="l-ur" dir="rtl" lang="ur">مکمل پیغام پڑھیں</span></a>
+              <a class="btn btn-outline btn-sm" href="tel:+923124430969"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg> <span class="l-en">Call</span><span class="l-ur" dir="rtl" lang="ur">کال کریں</span></a>
+            </div>
+          </div>
+        </article><article class="leaderquote reveal">
+          <img src="assets/img/principal.jpg" alt="Yasir Mahmood — Principal"
+               loading="lazy" width="380" height="380">
+          <div>
+            <blockquote><span class="l-en">Lessons planned in advance, homework checked daily and a test every fortnight — that is how we make sure no child slips behind.</span><span class="l-ur" dir="rtl" lang="ur">سبق پہلے سے تیار، ہوم ورک روزانہ چیک اور ہر پندرہ دن ٹیسٹ — اسی طرح ہم یقینی بناتے ہیں کہ کوئی بچہ پیچھے نہ رہے۔</span></blockquote>
+            <div class="leaderquote__who">
+              <b><span class="l-en">Yasir Mahmood</span><span class="l-ur" dir="rtl" lang="ur">یاسر محمود</span></b>
+              <span><span class="l-en">Principal</span><span class="l-ur" dir="rtl" lang="ur">پرنسپل</span> · +92 305 5169432</span>
+            </div>
+            <div class="btn-row" style="margin-top:.8rem">
+              <a class="btn btn-outline btn-sm" href="about.html"><span class="l-en">Read full message</span><span class="l-ur" dir="rtl" lang="ur">مکمل پیغام پڑھیں</span></a>
+              <a class="btn btn-outline btn-sm" href="tel:+923055169432"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg> <span class="l-en">Call</span><span class="l-ur" dir="rtl" lang="ur">کال کریں</span></a>
+            </div>
+          </div>
+        </article></div>
+  </div>
+</section><section class="section">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <span class="eyebrow"><span class="l-en">Our Promise</span><span class="l-ur" dir="rtl" lang="ur">ہمارا وعدہ</span></span>
+      <h2><span class="l-en">Why parents choose us</span><span class="l-ur" dir="rtl" lang="ur">والدین ہمیں کیوں منتخب کرتے ہیں</span></h2>
+      <p><span class="l-en">Six promises we keep for every family.</span><span class="l-ur" dir="rtl" lang="ur">چھ وعدے جو ہم ہر خاندان سے نبھاتے ہیں۔</span></p>
+    </div>
+    <div class="grid g-3"><article class="card card--hover reveal">
+      <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4S15 16.7 15 20"/><path d="M16 5.5a3 3 0 0 1 0 5.6M17.5 19.8c0-2.5-.8-4.2-2-5.3"/></svg></div>
+      <h3><span class="l-en">Small Classes</span><span class="l-ur" dir="rtl" lang="ur">کم طلبہ والی کلاسیں</span></h3>
+      <p><span class="l-en">Class strength is kept small so the teacher can reach every child in every period.</span><span class="l-ur" dir="rtl" lang="ur">ہر کلاس کے طلبہ محدود رکھے جاتے ہیں تاکہ استاد ہر پیریڈ میں ہر بچے تک پہنچ سکے۔</span></p>
+    </article><article class="card card--hover reveal">
+      <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M9 8.5h6M9 12.5h6"/></svg></div>
+      <h3><span class="l-en">No Hidden Charges</span><span class="l-ur" dir="rtl" lang="ur">کوئی چھپا خرچ نہیں</span></h3>
+      <p><span class="l-en">One clear monthly fee. Books and copies are bought once a year and nothing else is asked for.</span><span class="l-ur" dir="rtl" lang="ur">ایک واضح ماہانہ فیس۔ کتابیں اور کاپیاں سال میں ایک بار، اس کے علاوہ کچھ نہیں۔</span></p>
+    </article><article class="card card--hover reveal">
+      <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2 2 0 0 1 6 3.5h5.5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5.5a2 2 0 0 0-2-2h-5.5v17H18a2 2 0 0 1 2 2z"/></svg></div>
+      <h3><span class="l-en">Daily Work, Fortnightly Tests</span><span class="l-ur" dir="rtl" lang="ur">روزانہ کام، پندرہ روزہ ٹیسٹ</span></h3>
+      <p><span class="l-en">Homework is checked every day and a test is held every fortnight, so weak areas are caught early.</span><span class="l-ur" dir="rtl" lang="ur">ہوم ورک روزانہ چیک ہوتا ہے اور ہر پندرہ دن ٹیسٹ ہوتا ہے، تاکہ کمزوری وقت پر پکڑی جائے۔</span></p>
+    </article><article class="card card--hover reveal">
+      <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.8 2.6 5.5 5.9.8-4.3 4.2 1 6-5.2-2.9-5.2 2.9 1-6L3.5 10l5.9-.8z"/></svg></div>
+      <h3><span class="l-en">Confidence &amp; Personality</span><span class="l-ur" dir="rtl" lang="ur">اعتماد اور شخصیت</span></h3>
+      <p><span class="l-en">Speech contests, stage performances and the annual prize distribution are part of the calendar.</span><span class="l-ur" dir="rtl" lang="ur">تقریری مقابلے، اسٹیج پرفارمنس اور سالانہ انعامی تقریب کیلنڈر کا حصہ ہیں۔</span></p>
+    </article><article class="card card--hover reveal">
+      <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.2 12 5l9.5 4.2L12 13.5z"/><path d="M6.5 11v4.7c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6V11"/></svg></div>
+      <h3><span class="l-en">Right Up to Class 10</span><span class="l-ur" dir="rtl" lang="ur">جماعت دہم تک</span></h3>
+      <p><span class="l-en">No need to change school after Class 8 — students prepare here for the board examination.</span><span class="l-ur" dir="rtl" lang="ur">جماعت ہشتم کے بعد سکول بدلنے کی ضرورت نہیں — طلبہ یہیں بورڈ امتحان کی تیاری کرتے ہیں۔</span></p>
+    </article><article class="card card--hover reveal">
+      <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.4-7.5-9.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 7.5 3.1C19.5 15.6 12 20 12 20z"/></svg></div>
+      <h3><span class="l-en">Open Door for Parents</span><span class="l-ur" dir="rtl" lang="ur">والدین کے لیے کھلا دروازہ</span></h3>
+      <p><span class="l-en">Walk in on any working day and meet the teacher or the Principal. No appointment needed.</span><span class="l-ur" dir="rtl" lang="ur">کسی بھی کاروباری دن تشریف لائیں اور ٹیچر یا پرنسپل سے ملیں۔ وقت لینے کی ضرورت نہیں۔</span></p>
+    </article></div>
+  </div>
+</section><section class="section section--alt">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <span class="eyebrow"><span class="l-en">Academics</span><span class="l-ur" dir="rtl" lang="ur">تعلیم</span></span>
+      <h2><span class="l-en">Classes at Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی کی جماعتیں</span></h2>
+      <p><span class="l-en">Four stages, one plan — from first rhymes to the board examination.</span><span class="l-ur" dir="rtl" lang="ur">چار مراحل، ایک منصوبہ — پہلی نظم سے بورڈ امتحان تک۔</span></p>
+    </div>
+    <div class="grid g-4"><article class="prog reveal">
+          <div class="prog__top">
+            <h3><span class="l-en">Pre-Primary Section</span><span class="l-ur" dir="rtl" lang="ur">پری پرائمری سیکشن</span></h3>
+            <div class="prog__tags">
+              <span class="pill"><span class="l-en">Playgroup · Nursery · Prep</span><span class="l-ur" dir="rtl" lang="ur">پلے گروپ · نرسری · پریپ</span></span>
+              <span class="pill pill--accent"><span class="l-en">Ages 3 to 5 years</span><span class="l-ur" dir="rtl" lang="ur">عمر ۳ تا ۵ سال</span></span>
+            </div>
+          </div>
+          <div class="prog__body">
+            <p style="font-size:.95rem"><span class="l-en">Learning through play, rhymes and structured activity. At this stage our focus is speaking clearly, holding a pencil, recognising letters and sounds, counting, and learning to sit, share and listen. A teacher and a helper stay with every section.</span><span class="l-ur" dir="rtl" lang="ur">کھیل، نظموں اور منظم سرگرمیوں کے ذریعے سیکھنا۔ اِس مرحلے میں توجہ واضح بولنے، پنسل پکڑنے، حروف اور آوازوں کی پہچان، گنتی، اور بیٹھنے، شیئر کرنے اور سننے کی عادت پر ہے۔ ہر سیکشن کے ساتھ ایک ٹیچر اور ایک مددگار موجود رہتے ہیں۔</span></p>
+            <ul class="subjectlist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">English (Phonics &amp; Reading)</span><span class="l-ur" dir="rtl" lang="ur">انگریزی (فونکس اور قرات)</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Urdu (Qaida &amp; Reading)</span><span class="l-ur" dir="rtl" lang="ur">اردو (قاعدہ اور قرات)</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Mathematics (Numbers &amp; Shapes)</span><span class="l-ur" dir="rtl" lang="ur">ریاضی (اعداد و اشکال)</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Nazra Qur'an</span><span class="l-ur" dir="rtl" lang="ur">ناظرہ قرآن</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Islamiyat &amp; Duas</span><span class="l-ur" dir="rtl" lang="ur">اسلامیات اور دعائیں</span></span></li></ul>
+            <div style="margin-top:auto">
+              <a class="btn btn-outline btn-sm" href="academics.html"><span class="l-en">Learn more</span><span class="l-ur" dir="rtl" lang="ur">مزید جانیں</span></a>
+            </div>
+          </div>
+        </article><article class="prog reveal">
+          <div class="prog__top">
+            <h3><span class="l-en">Primary Section</span><span class="l-ur" dir="rtl" lang="ur">پرائمری سیکشن</span></h3>
+            <div class="prog__tags">
+              <span class="pill"><span class="l-en">Class 1 to Class 5</span><span class="l-ur" dir="rtl" lang="ur">جماعت اول تا جماعت پنجم</span></span>
+              <span class="pill pill--accent"><span class="l-en">Ages 6 to 10 years</span><span class="l-ur" dir="rtl" lang="ur">عمر ۶ تا ۱۰ سال</span></span>
+            </div>
+          </div>
+          <div class="prog__body">
+            <p style="font-size:.95rem"><span class="l-en">These are the years when habits are made. Daily reading practice, mental mathematics, neat handwriting and a homework diary that goes home and comes back checked. Mathematics and Science are taught in English, while Urdu, Islamiyat and Social Studies are taught in Urdu so that children stay strong in both languages.</span><span class="l-ur" dir="rtl" lang="ur">یہ وہ سال ہیں جن میں عادتیں بنتی ہیں۔ روزانہ قرات کی مشق، ذہنی حساب، صاف تحریر اور ایسی ہوم ورک ڈائری جو گھر جائے اور چیک ہو کر واپس آئے۔ ریاضی اور سائنس انگریزی میں پڑھائی جاتی ہیں، جبکہ اردو، اسلامیات اور سماجی علوم اردو میں، تاکہ بچے دونوں زبانوں میں مضبوط رہیں۔</span></p>
+            <ul class="subjectlist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">English Language &amp; Grammar</span><span class="l-ur" dir="rtl" lang="ur">انگریزی زبان و گرامر</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Urdu Language &amp; Grammar</span><span class="l-ur" dir="rtl" lang="ur">اردو زبان و قواعد</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Mathematics</span><span class="l-ur" dir="rtl" lang="ur">ریاضی</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">General Science</span><span class="l-ur" dir="rtl" lang="ur">جنرل سائنس</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Islamiyat &amp; Nazra Qur'an</span><span class="l-ur" dir="rtl" lang="ur">اسلامیات و ناظرہ قرآن</span></span></li></ul>
+            <div style="margin-top:auto">
+              <a class="btn btn-outline btn-sm" href="academics.html"><span class="l-en">Learn more</span><span class="l-ur" dir="rtl" lang="ur">مزید جانیں</span></a>
+            </div>
+          </div>
+        </article><article class="prog reveal">
+          <div class="prog__top">
+            <h3><span class="l-en">Middle Section</span><span class="l-ur" dir="rtl" lang="ur">مڈل سیکشن</span></h3>
+            <div class="prog__tags">
+              <span class="pill"><span class="l-en">Class 6 to Class 8</span><span class="l-ur" dir="rtl" lang="ur">جماعت ششم تا ہشتم</span></span>
+              <span class="pill pill--accent"><span class="l-en">Ages 11 to 13 years</span><span class="l-ur" dir="rtl" lang="ur">عمر ۱۱ تا ۱۳ سال</span></span>
+            </div>
+          </div>
+          <div class="prog__body">
+            <p style="font-size:.95rem"><span class="l-en">The bridge between primary and the board classes. Students write longer answers, learn to take notes, prepare project work and give short presentations in class. Weekly tests continue, and a preparatory examination is held at the end of the year for the next class.</span><span class="l-ur" dir="rtl" lang="ur">پرائمری اور بورڈ کلاسوں کے درمیان پل۔ طلبہ تفصیلی جواب لکھنا سیکھتے ہیں، نوٹس بناتے ہیں، پروجیکٹ تیار کرتے ہیں اور کلاس میں مختصر پریزنٹیشن دیتے ہیں۔ ہفتہ وار ٹیسٹ جاری رہتے ہیں اور سال کے آخر میں اگلی جماعت کے لیے تیاری کا امتحان لیا جاتا ہے۔</span></p>
+            <ul class="subjectlist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">English</span><span class="l-ur" dir="rtl" lang="ur">انگریزی</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Urdu</span><span class="l-ur" dir="rtl" lang="ur">اردو</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Mathematics</span><span class="l-ur" dir="rtl" lang="ur">ریاضی</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">General Science</span><span class="l-ur" dir="rtl" lang="ur">جنرل سائنس</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Computer Science</span><span class="l-ur" dir="rtl" lang="ur">کمپیوٹر سائنس</span></span></li></ul>
+            <div style="margin-top:auto">
+              <a class="btn btn-outline btn-sm" href="academics.html"><span class="l-en">Learn more</span><span class="l-ur" dir="rtl" lang="ur">مزید جانیں</span></a>
+            </div>
+          </div>
+        </article><article class="prog reveal">
+          <div class="prog__top">
+            <h3><span class="l-en">Secondary Section</span><span class="l-ur" dir="rtl" lang="ur">سیکنڈری سیکشن</span></h3>
+            <div class="prog__tags">
+              <span class="pill"><span class="l-en">Class 9 &amp; Class 10</span><span class="l-ur" dir="rtl" lang="ur">جماعت نہم و دہم</span></span>
+              <span class="pill pill--accent"><span class="l-en">Ages 14 to 16 years</span><span class="l-ur" dir="rtl" lang="ur">عمر ۱۴ تا ۱۶ سال</span></span>
+            </div>
+          </div>
+          <div class="prog__body">
+            <p style="font-size:.95rem"><span class="l-en">Students of Class 9 and 10 prepare for the Secondary School Certificate (SSC) examination of the Board of Intermediate and Secondary Education, Lahore. Teaching is examination-focused: past papers every week, monthly tests on the board pattern, and extra classes before the annual examination. Science and Arts groups are offered subject to the number of students.</span><span class="l-ur" dir="rtl" lang="ur">جماعت نہم و دہم کے طلبہ بورڈ آف انٹرمیڈیٹ اینڈ سیکنڈری ایجوکیشن، لاہور کے میٹرک (ایس ایس سی) امتحان کی تیاری کرتے ہیں۔ تدریس امتحان پر مرکوز ہے: ہر ہفتے پچھلے پیپرز، بورڈ پیٹرن پر ماہانہ ٹیسٹ، اور سالانہ امتحان سے قبل اضافی کلاسیں۔ سائنس اور آرٹس گروپ طلبہ کی تعداد کے مطابق دستیاب ہیں۔</span></p>
+            <ul class="subjectlist"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">English</span><span class="l-ur" dir="rtl" lang="ur">انگریزی</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Urdu</span><span class="l-ur" dir="rtl" lang="ur">اردو</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Mathematics</span><span class="l-ur" dir="rtl" lang="ur">ریاضی</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Physics</span><span class="l-ur" dir="rtl" lang="ur">فزکس</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L20 6.5"/></svg><span><span class="l-en">Chemistry</span><span class="l-ur" dir="rtl" lang="ur">کیمسٹری</span></span></li></ul>
+            <div style="margin-top:auto">
+              <a class="btn btn-outline btn-sm" href="academics.html"><span class="l-en">Learn more</span><span class="l-ur" dir="rtl" lang="ur">مزید جانیں</span></a>
+            </div>
+          </div>
+        </article></div>
+    <div class="center" style="margin-top:1.8rem">
+      <a class="btn btn-primary" href="academics.html"><span class="l-en">See the full curriculum</span><span class="l-ur" dir="rtl" lang="ur">مکمل نصاب دیکھیں</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section><section class="section">
+  <div class="wrap">
+    <div class="head head--center reveal">
+      <span class="eyebrow"><span class="l-en">School Life</span><span class="l-ur" dir="rtl" lang="ur">سکول کی زندگی</span></span>
+      <h2><span class="l-en">Our students on stage</span><span class="l-ur" dir="rtl" lang="ur">اسٹیج پر ہمارے طلبہ</span></h2>
+      <p><span class="l-en">Annual prize distribution — shields and certificates presented by the Director and the Principal.</span><span class="l-ur" dir="rtl" lang="ur">سالانہ انعامی تقریب — ڈائریکٹر اور پرنسپل کی جانب سے شیلڈ اور اسناد۔</span></p>
+    </div>
+    <div class="photomosaic reveal"><button class="shot" type="button" aria-label="Director Mohammad Ahmed and Principal Yasir Mahmood at the ceremony">
+            <img src="assets/img/event-director-principal.jpg" alt="Director Mohammad Ahmed and Principal Yasir Mahmood at the ceremony" loading="lazy" width="1600" height="1100">
+            <span class="shot__cap"><span class="l-en">Director Mohammad Ahmed and Principal Yasir Mahmood at the ceremony</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر محمد احمد اور پرنسپل یاسر محمود تقریب میں</span></span>
+          </button><button class="shot" type="button" aria-label="Shields presented to position holders of the middle and secondary classes">
+            <img src="assets/img/event-award-group.jpg" alt="Shields presented to position holders of the middle and secondary classes" loading="lazy" width="1600" height="1100">
+            <span class="shot__cap"><span class="l-en">Shields presented to position holders of the middle and secondary classes</span><span class="l-ur" dir="rtl" lang="ur">مڈل اور سیکنڈری جماعتوں کے پوزیشن ہولڈرز کو شیلڈ پیش کی گئیں</span></span>
+          </button><button class="shot" type="button" aria-label="Director Mohammad Ahmed addressing the gathering, with the school banner behind">
+            <img src="assets/img/event-speech-director.jpg" alt="Director Mohammad Ahmed addressing the gathering, with the school banner behind" loading="lazy" width="1600" height="1100">
+            <span class="shot__cap"><span class="l-en">Director Mohammad Ahmed addressing the gathering, with the school banner behind</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر محمد احمد کا خطاب، پس منظر میں سکول کا بینر</span></span>
+          </button><button class="shot" type="button" aria-label="A student delivering a speech at the annual prize distribution">
+            <img src="assets/img/event-speech-student.jpg" alt="A student delivering a speech at the annual prize distribution" loading="lazy" width="1600" height="1100">
+            <span class="shot__cap"><span class="l-en">A student delivering a speech at the annual prize distribution</span><span class="l-ur" dir="rtl" lang="ur">سالانہ انعامی تقریب میں ایک طالبہ تقریر کرتے ہوئے</span></span>
+          </button></div>
+    <div class="center" style="margin-top:1.8rem">
+      <a class="btn btn-outline" href="gallery.html"><span class="l-en">See all photographs</span><span class="l-ur" dir="rtl" lang="ur">تمام تصاویر دیکھیں</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section><section class="section section--alt">
+  <div class="wrap">
+    <div class="head reveal" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;justify-content:space-between;max-width:none">
+      <div>
+        <span class="eyebrow"><span class="l-en">Latest</span><span class="l-ur" dir="rtl" lang="ur">تازہ ترین</span></span>
+        <h2 class="mb-0"><span class="l-en">News &amp; Events</span><span class="l-ur" dir="rtl" lang="ur">خبریں و تقریبات</span></h2>
+      </div>
+      <a class="btn btn-outline btn-sm" href="news.html"><span class="l-en">View all</span><span class="l-ur" dir="rtl" lang="ur">سب دیکھیں</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="grid g-3" style="margin-top:1.6rem"><article class="card card--hover reveal">
+          <div class="card__meta"><span class="pill"><span class="l-en">Admissions</span><span class="l-ur" dir="rtl" lang="ur">داخلے</span></span><span><span class="l-en">September 2026</span><span class="l-ur" dir="rtl" lang="ur">ستمبر ۲۰۲۶</span></span></div>
+          <h3 style="font-size:1.1rem"><span class="l-en">Admissions open — no admission fee at present</span><span class="l-ur" dir="rtl" lang="ur">داخلے جاری ہیں — فی الحال داخلہ فیس معاف</span></h3>
+          <p style="font-size:.94rem"><span class="l-en">Seats are available in most classes from Playgroup to Class 10. Forms are available at the office and in the Downloads section of this website. Visit us any working day, 8:00 AM to 2:00 PM.</span><span class="l-ur" dir="rtl" lang="ur">پلے گروپ تا جماعت دہم، زیادہ تر جماعتوں میں نشستیں دستیاب ہیں۔ فارم دفتر اور اس ویب سائٹ کے ڈاؤن لوڈز حصے میں موجود ہیں۔ کسی بھی کاروباری دن صبح ۸:۰۰ تا دوپہر ۲:۰۰ تشریف لائیں۔</span></p>
+        </article><article class="card card--hover reveal">
+          <div class="card__meta"><span class="pill"><span class="l-en">Careers</span><span class="l-ur" dir="rtl" lang="ur">ملازمتیں</span></span><span><span class="l-en">September 2026</span><span class="l-ur" dir="rtl" lang="ur">ستمبر ۲۰۲۶</span></span></div>
+          <h3 style="font-size:1.1rem"><span class="l-en">Teachers required for the new session</span><span class="l-ur" dir="rtl" lang="ur">نئے سیشن کے لیے اساتذہ درکار</span></h3>
+          <p style="font-size:.94rem"><span class="l-en">We are looking for teachers for pre-primary, primary, middle and secondary classes, and for Science, Mathematics, English, Urdu and Computer posts. Send your CV on WhatsApp or collect the application form from the office.</span><span class="l-ur" dir="rtl" lang="ur">ہمیں پری پرائمری، پرائمری، مڈل اور سیکنڈری جماعتوں کے لیے، اور سائنس، ریاضی، انگریزی، اردو و کمپیوٹر کے عہدوں کے لیے اساتذہ درکار ہیں۔ سی وی واٹس ایپ پر بھیجیں یا دفتر سے درخواست فارم لیں۔</span></p>
+        </article><article class="card card--hover reveal">
+          <div class="card__meta"><span class="pill"><span class="l-en">Event</span><span class="l-ur" dir="rtl" lang="ur">تقریب</span></span><span><span class="l-en">October 2024</span><span class="l-ur" dir="rtl" lang="ur">اکتوبر ۲۰۲۴</span></span></div>
+          <h3 style="font-size:1.1rem"><span class="l-en">Annual Prize Distribution Ceremony</span><span class="l-ur" dir="rtl" lang="ur">سالانہ انعامی تقریب</span></h3>
+          <p style="font-size:.94rem"><span class="l-en">The Director, Mohammad Ahmed, and the Principal, Yasir Mahmood, presented shields and certificates to the position holders of every class. Students also spoke on stage in the speech and na'at segments of the programme.</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر محمد احمد اور پرنسپل یاسر محمود نے ہر جماعت کے پوزیشن ہولڈرز کو شیلڈ اور اسناد پیش کیں۔ طلبہ نے پروگرام کے تقریر اور نعت کے حصوں میں اسٹیج پر بھی بات کی۔</span></p>
+        </article></div>
+  </div>
+</section><section class="section">
+  <div class="wrap">
+    <div class="ctaband reveal">
+      <div>
+        <h2><span class="l-en">Admissions are open — come and meet us</span><span class="l-ur" dir="rtl" lang="ur">داخلے جاری ہیں — تشریف لائیں</span></h2>
+        <p><span class="l-en">Call or send a WhatsApp message, or simply visit the school office. Admission fee is currently waived.</span><span class="l-ur" dir="rtl" lang="ur">کال کریں یا واٹس ایپ پر پیغام بھیجیں، یا سیدھا سکول کے دفتر تشریف لائیں۔ فی الحال داخلہ فیس معاف ہے۔</span></p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-accent" href="https://wa.me/923124430969?text=Assalam-o-Alaikum. I would like some information about Momin School &amp; Academy." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a14 14 0 0 1-4-2.3 12 12 0 0 1-2.4-3.4c-.3-.7-.4-1.4-.2-1.9.2-.5.9-1.3 1.2-1.4.3-.1.7-.1.9.1l.9 1.5c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.6 2.1 2.6 2.6.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.8c.3.2.3.5.2.9z"/></svg> <span class="l-en">WhatsApp the Director</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر کو واٹس ایپ</span></a>
+        <a class="btn btn-ghost" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> <span class="l-en">Contact Us</span><span class="l-ur" dir="rtl" lang="ur">رابطہ کریں</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="footer__brand">
+          <img class="brand__mark" src="assets/img/logo.png" width="46" height="46" alt="Momin School &amp; Academy logo">
+          <span class="brand__text">
+            <span class="brand__name"><span class="l-en">Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی</span></span>
+            <span class="brand__tag" style="color:#a9c2e6"><span class="l-en">Develop the Best Personality</span><span class="l-ur" dir="rtl" lang="ur">بہترین شخصیت کی تعمیر</span></span>
+          </span>
+        </div>
+        <p><span class="l-en">Momin School &amp; Academy is a Playgroup to Class 10 school in Rana Town, Sheikhupura, teaching in English and Urdu and preparing students for the board examination.</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی رانہ ٹاؤن، شیخوپورہ میں پلے گروپ سے جماعت دہم تک کا سکول ہے جو انگریزی اور اردو میں تعلیم دیتا ہے اور طلبہ کو بورڈ امتحان کے لیے تیار کرتا ہے۔</span></p>
+        
+      </div>
+      <div>
+        <h4><span class="l-en">Quick Links</span><span class="l-ur" dir="rtl" lang="ur">فوری روابط</span></h4>
+        <ul><li><a href="about.html"><span class="l-en">About Us</span><span class="l-ur" dir="rtl" lang="ur">ہمارے بارے میں</span></a></li><li><a href="academics.html"><span class="l-en">Academics</span><span class="l-ur" dir="rtl" lang="ur">تعلیم و نصاب</span></a></li><li><a href="admissions.html"><span class="l-en">Admissions</span><span class="l-ur" dir="rtl" lang="ur">داخلے</span></a></li><li><a href="faculty.html"><span class="l-en">Our Staff</span><span class="l-ur" dir="rtl" lang="ur">ہمارا عملہ</span></a></li><li><a href="downloads.html"><span class="l-en">Downloads</span><span class="l-ur" dir="rtl" lang="ur">ڈاؤن لوڈز</span></a></li></ul>
+      </div>
+      <div>
+        <h4><span class="l-en">Explore</span><span class="l-ur" dir="rtl" lang="ur">مزید صفحات</span></h4>
+        <ul><li><a href="news.html"><span class="l-en">News &amp; Events</span><span class="l-ur" dir="rtl" lang="ur">خبریں و تقریبات</span></a></li><li><a href="results.html"><span class="l-en">Results</span><span class="l-ur" dir="rtl" lang="ur">نتائج</span></a></li><li><a href="gallery.html"><span class="l-en">Gallery</span><span class="l-ur" dir="rtl" lang="ur">تصویری جھلکیاں</span></a></li><li><a href="faq.html"><span class="l-en">FAQ</span><span class="l-ur" dir="rtl" lang="ur">عام سوالات</span></a></li><li><a href="contact.html"><span class="l-en">Contact</span><span class="l-ur" dir="rtl" lang="ur">رابطہ</span></a></li></ul>
+      </div>
+      <div>
+        <h4><span class="l-en">Contact Us</span><span class="l-ur" dir="rtl" lang="ur">رابطہ کریں</span></h4>
+        <ul class="footer__contacts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span><span class="l-en">F-76, I-92 &amp; I-94, Sher-e-Bangal Colony, Rana Town, District Sheikhupura, Punjab</span><span class="l-ur" dir="rtl" lang="ur">ایف-۷۶، آی-۹۲ اور آی-۹۴، شیرِ بنگال کالونی، رانہ ٹاؤن، ضلع شیخوپورہ، پنجاب</span></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg><span><span class="l-en">Director</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر</span>: <a href="tel:+923124430969">+92 312 4430969</a><br>
+              <span class="l-en">Principal</span><span class="l-ur" dir="rtl" lang="ur">پرنسپل</span>: <a href="tel:+923055169432">+92 305 5169432</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a14 14 0 0 1-4-2.3 12 12 0 0 1-2.4-3.4c-.3-.7-.4-1.4-.2-1.9.2-.5.9-1.3 1.2-1.4.3-.1.7-.1.9.1l.9 1.5c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.6 2.1 2.6 2.6.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.8c.3.2.3.5.2.9z"/></svg><span><a href="https://wa.me/923124430969" target="_blank" rel="noopener">WhatsApp +92 312 4430969</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span><span class="l-en">School office open Monday to Saturday, 8:00 AM – 2:00 PM</span><span class="l-ur" dir="rtl" lang="ur">سکول کا دفتر پیر تا ہفتہ، صبح ۸:۰۰ تا دوپہر ۲:۰۰ تک کھلا رہتا ہے</span></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span data-year>2026</span> <span class="l-en">Momin School &amp; Academy</span><span class="l-ur" dir="rtl" lang="ur">مومن سکول اینڈ اکیڈمی</span> · <span class="l-en">Director: Mohammad Ahmed · Principal: Yasir Mahmood</span><span class="l-ur" dir="rtl" lang="ur">ڈائریکٹر: محمد احمد · پرنسپل: یاسر محمود</span></span>
+      <span><span class="l-en">Playgroup to Class 10 · English &amp; Urdu Medium</span><span class="l-ur" dir="rtl" lang="ur">پلے گروپ تا جماعت دہم · انگریزی اور اردو میڈیم</span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="floats">
+  <a class="float float--wa" href="https://wa.me/923124430969" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1a14 14 0 0 1-4-2.3 12 12 0 0 1-2.4-3.4c-.3-.7-.4-1.4-.2-1.9.2-.5.9-1.3 1.2-1.4.3-.1.7-.1.9.1l.9 1.5c.1.3 0 .5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.8 1.6 2.1 2.6 2.6.2.1.4.1.6-.1l.7-.7c.2-.2.4-.2.6-.1l1.5.8c.3.2.3.5.2.9z"/></svg></a>
+  <button class="float float--top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></button>
+</div>
+<div class="mobilestrip">
+  <a href="tel:+923055169432"><span class="l-en">Call</span><span class="l-ur" dir="rtl" lang="ur">کال کریں</span></a>
+  <a href="https://wa.me/923124430969" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="admissions.html"><span class="l-en">Apply Now</span><span class="l-ur" dir="rtl" lang="ur">ابھی داخلہ لیں</span></a>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <figure>
+    <img src="" alt="">
+    <figcaption></figcaption>
+  </figure>
+  <div class="lightbox__nav">
+    <button type="button" data-lb="prev">‹</button>
+    <button type="button" data-lb="next">›</button>
+  </div>
+</div>
+</body>
 </html>

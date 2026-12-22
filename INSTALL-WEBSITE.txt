@@ -1,0 +1,13 @@
+MOMIN SCHOOL & ACADEMY — WEBSITE PACKAGE v1.0.1
+Live address: https://momin-school-system.github.io
+
+This archive is the finished static website (HTML, CSS, JavaScript, images, printable forms, sitemap and robots.txt).
+
+TO PUT IT ON A WEB HOST
+1. Extract this ZIP.
+2. Upload the CONTENTS of the extracted folder to the hosting account's public web root (often public_html or www).
+3. Keep the folders as-is, especially assets/ and assets/files/. The homepage is index.html.
+4. For GitHub Pages, publish these files from the repository root, or place them under docs/ and select the /docs folder in Pages settings.
+
+The contact and WhatsApp links, school details, photos and documents are public site content.
+To edit the website later, use the separate editable source project; this ZIP is the ready-to-publish site.
